@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HALO — Sound you can feel</title>
+<meta name="description" content="HALO concept landing page: interactive headphones product site with live sound-reactive background, throwable cards and scroll animations. Concept design by Maksym D.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070b;--ink:#f3f1ff;--mute:#9b97b3;--a:#ff4fd8;--b:#5b7cff;--c:#36f1cd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;cursor:none}
+a,button{cursor:none;color:inherit}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;margin:0;line-height:1;letter-spacing:-.02em}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+@media (hover:none){body,a,button{cursor:auto}#cur,#dot{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#cur{position:fixed;left:0;top:0;width:38px;height:38px;border:1.5px solid #fff8;border-radius:50%;pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s,border-color .25s;mix-blend-mode:difference}
+#cur.big{width:80px;height:80px;background:#fff;border-color:#fff}
+#dot{position:fixed;left:0;top:0;width:6px;height:6px;background:#fff;border-radius:50%;pointer-events:none;z-index:100;transform:translate(-50%,-50%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;backdrop-filter:blur(10px);background:#07070b80}
+.logo{font-family:Unbounded;font-weight:800;letter-spacing:.2em;font-size:18px;text-decoration:none}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--mute)}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--ink)}
+#snd{background:none;border:1px solid #fff3;border-radius:20px;padding:6px 14px;font:500 13px Inter}
+@media(max-width:700px){nav ul{display:none}}
+</style>
+<div id="cur"></div><div id="dot"></div>
+<nav><a class="logo" href="#top">HALO</a><ul><li><a href="#feel">Sound</a></li><li><a href="#play">Colours</a></li><li><a href="#specs">Specs</a></li><li><a href="#buy">Pre-order</a></li></ul><button id="snd" type="button" aria-pressed="false">🔈 Sound off</button></nav>
+
+<style>
+.hero{position:relative;height:100svh;min-height:620px;display:grid;place-items:center;text-align:center;overflow:hidden}
+#fx{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;z-index:2;padding:0 20px}
+.hero h1{font-size:clamp(54px,13vw,180px);font-weight:800}
+.hero h1 span{display:inline-block;transform:translateY(110%);opacity:0;animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{transform:none;opacity:1}}
+.hero p{font-size:clamp(17px,2vw,21px);color:#d8d4ee;max-width:34ch;margin:22px auto 34px;opacity:0;animation:fade 1s .9s forwards}
+@keyframes fade{to{opacity:1}}
+.mag{display:inline-flex;align-items:center;gap:10px;padding:18px 34px;border-radius:40px;border:0;font:600 16px Inter;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;text-decoration:none;transition:transform .2s;box-shadow:0 10px 40px #ff4fd855}
+.hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute);z-index:2}
+.concept{position:absolute;top:76px;right:24px;z-index:3;font-size:12px;color:var(--mute);border:1px solid #fff2;border-radius:20px;padding:4px 12px}
+</style>
+<header class="hero" id="top">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <span class="concept">Concept design</span>
+  <div class="in">
+    <h1 id="ttl" aria-label="Feel it">FEEL IT</h1>
+    <p>HALO wireless headphones. Adaptive noise cancelling, 60-hour battery and sound that moves with you.</p>
+    <a class="mag" href="#buy" data-snd>Pre-order — £249</a>
+  </div>
+  <div class="hint">Move your mouse · scroll</div>
+</header>
+
+<style>
+.mq{overflow:hidden;border-block:1px solid #fff1;padding:22px 0;white-space:nowrap}
+.mq div{display:inline-block;font-family:Unbounded;font-size:clamp(28px,5vw,56px);font-weight:800;animation:mq 22s linear infinite}
+.mq b{-webkit-text-stroke:1.5px var(--ink);color:transparent;margin:0 24px}
+.mq i{font-style:normal;color:var(--a);margin:0 24px}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+section{padding:110px 0}
+.rv{opacity:0;transform:translateY(50px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+.feel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
+.feel h2{font-size:clamp(34px,5vw,64px)}
+.feel p{color:var(--mute);font-size:18px;max-width:44ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.stats div{border:1px solid #fff1;border-radius:16px;padding:18px;background:#ffffff06}
+.stats b{display:block;font-family:Unbounded;font-size:30px;background:linear-gradient(90deg,var(--c),var(--b));-webkit-background-clip:text;color:transparent}
+.stats span{font-size:13px;color:var(--mute)}
+.phone{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#1a1630,#07070b 70%);display:grid;place-items:center}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px solid #ff4fd855;animation:ring 3.2s linear infinite;opacity:0}
+.ring:nth-child(2){animation-delay:1.06s}.ring:nth-child(3){animation-delay:2.13s}
+@keyframes ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.05);opacity:0}}
+@media(max-width:800px){.feel{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="feel"><div class="w feel">
+  <div class="rv">
+    <h2>Silence the city.<br>Keep the beat.</h2>
+    <p style="margin-top:22px">Eight microphones read the world around you 50,000 times a second and cancel out what you don't want to hear. Trains, offices, aeroplanes — gone. Just you and the music.</p>
+    <div class="stats"><div><b data-n="60">0</b><span>hours battery</span></div><div><b data-n="8">0</b><span>noise mics</span></div><div><b data-n="250">0</b><span>grams</span></div></div>
+  </div>
+  <div class="phone rv" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><svg width="58%" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff4fd8"/><stop offset="1" stop-color="#5b7cff"/></linearGradient></defs><path d="M40 120 V100 a60 60 0 0 1 120 0 V120" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round"/><rect x="22" y="110" width="40" height="64" rx="18" fill="url(#g)"/><rect x="138" y="110" width="40" height="64" rx="18" fill="url(#g)"/></svg></div>
+</div></section>
+
+<style>
+.play h2{font-size:clamp(30px,4.5vw,56px)}
+.play p{color:var(--mute);margin:14px 0 0}
+#pit{position:relative;height:460px;margin-top:36px;border:1px dashed #fff2;border-radius:28px;overflow:hidden;touch-action:none;background:radial-gradient(circle at 50% 120%,#5b7cff22,transparent 60%)}
+.card{position:absolute;width:170px;height:210px;border-radius:24px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;font-weight:600;user-select:none;box-shadow:0 20px 50px #0008;will-change:transform}
+.card small{font-weight:400;opacity:.8}
+.card .hp{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:90px}
+@media(max-width:600px){#pit{height:420px}.card{width:130px;height:170px}.card .hp{width:70px}}
+</style>
+<section id="play" class="play"><div class="w">
+  <div class="rv"><h2>Pick your colour.<br>Literally.</h2><p>Grab a card and throw it around.</p></div>
+  <div id="pit" class="rv"></div>
+</div></section>
+
+<style>
+.specs h2{font-size:clamp(30px,4.5vw,56px);margin-bottom:34px}
+.sp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sp div{border:1px solid #fff1;border-radius:20px;padding:24px;background:#ffffff05;transition:transform .3s,border-color .3s}
+.sp div:hover{transform:translateY(-6px);border-color:#ff4fd877}
+.sp b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.sp span{font-family:Unbounded;font-size:22px}
+@media(max-width:800px){.sp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="specs" class="specs"><div class="w">
+  <h2 class="rv">Made to disappear<br>on your head.</h2>
+  <div class="sp">
+    <div class="rv"><b>Battery</b><span>60 h</span></div>
+    <div class="rv"><b>Fast charge</b><span>10 min = 8 h</span></div>
+    <div class="rv"><b>Weight</b><span>250 g</span></div>
+    <div class="rv"><b>Bluetooth</b><span>5.4</span></div>
+  </div>
+</div></section>
+
+<style>
+.buy{text-align:center;padding:140px 0 120px}
+.buy h2{font-size:clamp(44px,9vw,120px);font-weight:800;background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;color:transparent}
+.buy p{color:var(--mute);font-size:18px;margin:20px 0 34px}
+footer{text-align:center;padding:30px 20px 40px;color:var(--mute);font-size:13px;border-top:1px solid #fff1}
+footer a{color:var(--ink)}
+</style>
+<section id="buy" class="buy"><div class="w rv">
+  <h2>Ships in March.</h2>
+  <p>Pre-order today and get a free travel case.</p>
+  <a class="mag" href="#top" data-snd>Pre-order — £249</a>
+</div></section>
+<footer>HALO is a concept brand. Design &amp; code by <a href="https://r1seman.github.io">Maksym D.</a> — want a site like this? <a href="https://r1seman.github.io/#contact">Get in touch</a></footer>
+
+<script>
+{
+const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// title split
+const t=document.getElementById('ttl');t.innerHTML=[...t.textContent].map((c,i)=>c===' '?' ':`<span style="animation-delay:${.1+i*.06}s">${c}</span>`).join('');
+// marquee
+const words=['Noise cancelling','60h battery','Spatial audio','Fast charge','Fold flat'];
+const one=words.map(w=>`<b>${w}</b><i>✦</i>`).join('');document.getElementById('mq').innerHTML=one+one;
+
+// sound (WebAudio synth)
+let ac=null,on=false;const sb=document.getElementById('snd');
+sb.addEventListener('click',()=>{on=!on;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}sb.textContent=on?'🔊 Sound on':'🔈 Sound off';sb.setAttribute('aria-pressed',on);if(on)blip(660,.08)});
+function blip(f,d=.06,type='sine'){if(!on||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+
+// cursor
+const cur=document.getElementById('cur'),dot=document.getElementById('dot');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx-3}px,${my-3}px)`});
+function curLoop(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(curLoop)}curLoop();
+document.querySelectorAll('a,button,.card').forEach(el=>{el.addEventListener('pointerenter',()=>{cur.classList.add('big');blip(880,.04)});el.addEventListener('pointerleave',()=>cur.classList.remove('big'))});
+
+// magnetic buttons
+document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`});b.addEventListener('pointerleave',()=>b.style.transform='');b.addEventListener('click',()=>blip(520,.15,'triangle'))});
+
+// hero canvas: sound waves following mouse
+const cv=document.getElementById('fx'),x=cv.getContext('2d');let W,H,DPR=Math.min(devicePixelRatio||1,2),tt=0,hx=.5,hy=.5;
+function rs(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}rs();addEventListener('resize',rs);
+const cols=['#ff4fd8','#5b7cff','#36f1cd'];
+function draw(){tt+=R?0:.012;hx+=((mx/innerWidth)-hx)*.05;hy+=((my/innerHeight)-hy)*.05;x.clearRect(0,0,W,H);
+ const gr=x.createRadialGradient(W*hx,H*hy,0,W*hx,H*hy,Math.max(W,H)*.6);gr.addColorStop(0,'#5b7cff33');gr.addColorStop(1,'#07070b00');x.fillStyle=gr;x.fillRect(0,0,W,H);
+ x.globalCompositeOperation='lighter';
+ for(let k=0;k<3;k++){x.strokeStyle=cols[k];x.lineWidth=2;x.globalAlpha=.55;
+  for(let l=0;l<6;l++){x.beginPath();const off=l*14+k*5;
+   for(let i=0;i<=W;i+=8){const d=Math.abs(i/W-hx),amp=(60+hy*80)*Math.exp(-d*d*9)*(1-l*.12);
+    const y=H*.62+off-40+Math.sin(i*.012+tt*(2+k*.6)+l*.5)*amp*Math.sin(tt*1.3+k);i?x.lineTo(i,y):x.moveTo(i,y)}
+   x.globalAlpha=.5-l*.07;x.stroke()}}
+ x.globalCompositeOperation='source-over';x.globalAlpha=1;requestAnimationFrame(draw)}draw();
+
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');e.target.querySelectorAll('[data-n]').forEach(n=>{const to=+n.dataset.n,s=performance.now();const f=now=>{const p=Math.min((now-s)/1400,1);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// throwable cards physics
+const pit=document.getElementById('pit');
+const cards=[['Midnight','#16131f','#ff4fd8'],['Ultraviolet','#3b1d8f','#c9b7ff'],['Electric','#5b7cff','#e6ecff'],['Mint','#36f1cd','#04332b'],['Flamingo','#ff4fd8','#3a0230']];
+const B=cards.map(([n,bg,fg],i)=>{const el=document.createElement('div');el.className='card';el.style.background=bg;el.style.color=fg;
+ el.innerHTML=`<svg class="hp" viewBox="0 0 200 200"><path d="M40 120 V100 a60 60 0 0 1 120 0 V120" fill="none" stroke="${fg}" stroke-width="14" stroke-linecap="round"/><rect x="22" y="110" width="40" height="64" rx="18" fill="${fg}"/><rect x="138" y="110" width="40" height="64" rx="18" fill="${fg}"/></svg>${n}<small>HALO · £249</small>`;
+ pit.appendChild(el);return{el,x:(i+.5)*pit.clientWidth/cards.length-80,y:-60-i*90,vx:(Math.random()-.5)*6,vy:0,r:(Math.random()-.5)*20,vr:0,drag:false}});
+B.forEach(c=>c.el.addEventListener('pointerenter',()=>cur.classList.add('big')));
+let held=null,lx=0,ly=0,lt=0;
+pit.addEventListener('pointerdown',e=>{const el=e.target.closest('.card');if(!el)return;held=B.find(b=>b.el===el);held.drag=true;el.style.zIndex=++z;const r=pit.getBoundingClientRect();held.ox=e.clientX-r.left-held.x;held.oy=e.clientY-r.top-held.y;lx=e.clientX;ly=e.clientY;lt=performance.now();pit.setPointerCapture(e.pointerId);blip(300,.08,'square')});
+let z=10;
+pit.addEventListener('pointermove',e=>{if(!held)return;const r=pit.getBoundingClientRect(),now=performance.now(),dt=Math.max(now-lt,1);held.vx=(e.clientX-lx)/dt*16;held.vy=(e.clientY-ly)/dt*16;held.x=e.clientX-r.left-held.ox;held.y=e.clientY-r.top-held.oy;held.vr=held.vx*.4;lx=e.clientX;ly=e.clientY;lt=now});
+const drop=()=>{if(held){held.drag=false;held=null;blip(420,.1,'triangle')}};pit.addEventListener('pointerup',drop);pit.addEventListener('pointercancel',drop);
+function phys(){const PW=pit.clientWidth,PH=pit.clientHeight;B.forEach(c=>{const w=c.el.offsetWidth,h=c.el.offsetHeight;
+ if(!c.drag){c.vy+=.6;c.x+=c.vx;c.y+=c.vy;c.r+=c.vr;c.vx*=.99;c.vr*=.96;
+  if(c.y+h>PH){c.y=PH-h;if(Math.abs(c.vy)>4)blip(160+Math.random()*60,.05);c.vy*=-.45;c.vx*=.85;c.vr*=.8;if(Math.abs(c.vy)<1)c.vy=0}
+  if(c.y<0){c.y=0;c.vy*=-.5}
+  if(c.x<0){c.x=0;c.vx*=-.6}if(c.x+w>PW){c.x=PW-w;c.vx*=-.6}
+  c.r*=c.y+h>=PH-1?.9:1}
+ c.el.style.transform=`translate(${c.x}px,${c.y}px) rotate(${c.r}deg)`});requestAnimationFrame(phys)}
+phys();
+}
+</script>
+</body>
+</html>
