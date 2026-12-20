@@ -170,8 +170,8 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const GOLD = () => new THREE.MeshPhysicalMaterial({ color: 0xf8dc98, metalness: 1, roughness: 0.12, clearcoat: 0.4, clearcoatRoughness: 0.1, envMapIntensity: 1.25 });
-const EMERALD = () => new THREE.MeshPhysicalMaterial({ color: 0x1e6b46, emissive: 0x062b1b, emissiveIntensity: 0.6, metalness: 0.15, roughness: 0.03, transmission: 0.35, thickness: 0.8, ior: 2.2,
-  attenuationColor: new THREE.Color(0x0f4a31), attenuationDistance: 1.4, clearcoat: 1, clearcoatRoughness: 0, specularIntensity: 1, envMapIntensity: 3, flatShading: true });
+const EMERALD = () => new THREE.MeshPhysicalMaterial({ color: 0x14492f, emissive: 0x04200f, emissiveIntensity: 0.5, metalness: 0.15, roughness: 0.03, transmission: 0.35, thickness: 0.8, ior: 2.2,
+  attenuationColor: new THREE.Color(0x0b3a25), attenuationDistance: 1.0, clearcoat: 1, clearcoatRoughness: 0, specularIntensity: 1, envMapIntensity: 3, flatShading: true });
 const PEARL = () => new THREE.MeshPhysicalMaterial({ color: 0xeadcc4, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, iridescence: 0.6, iridescenceIOR: 1.6, sheen: 0.6, sheenColor: new THREE.Color(0xffe8cc), envMapIntensity: 1.2 });
 
 function brilliant(r = 0.38, seg = 8) {
