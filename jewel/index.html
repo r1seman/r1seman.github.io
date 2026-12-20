@@ -170,8 +170,8 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const GOLD = () => new THREE.MeshPhysicalMaterial({ color: 0xf8dc98, metalness: 1, roughness: 0.12, clearcoat: 0.4, clearcoatRoughness: 0.1, envMapIntensity: 1.25 });
-const EMERALD = () => new THREE.MeshPhysicalMaterial({ color: 0x14492f, emissive: 0x04200f, emissiveIntensity: 0.5, metalness: 0.15, roughness: 0.03, transmission: 0.35, thickness: 0.8, ior: 2.2,
-  attenuationColor: new THREE.Color(0x0b3a25), attenuationDistance: 1.0, clearcoat: 1, clearcoatRoughness: 0, specularIntensity: 1, envMapIntensity: 3, flatShading: true });
+const EMERALD = () => new THREE.MeshPhysicalMaterial({ color: 0x3f9e70, emissive: 0x03190e, emissiveIntensity: 0.4, metalness: 0.05, roughness: 0.02, transmission: 0.8, thickness: 0.7, ior: 2.1,
+  attenuationColor: new THREE.Color(0x115c3a), attenuationDistance: 0.7, clearcoat: 1, clearcoatRoughness: 0, specularIntensity: 1, envMapIntensity: 3, flatShading: true });
 const PEARL = () => new THREE.MeshPhysicalMaterial({ color: 0xeadcc4, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, iridescence: 0.6, iridescenceIOR: 1.6, sheen: 0.6, sheenColor: new THREE.Color(0xffe8cc), envMapIntensity: 1.2 });
 
 function brilliant(r = 0.38, seg = 8) {
@@ -213,9 +213,10 @@ function earrings() {
   for (const x of [-0.55, 0.55]) {
     const e = new THREE.Group();
     const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.03, 14, 48), gold); hoop.position.y = 0.95; e.add(hoop);
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.35, 10), gold); stem.position.y = 0.6; e.add(stem);
-    const cup = new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2.4), gold); cup.position.y = 0.36; cup.rotation.x = Math.PI; e.add(cup);
-    const pearl = new THREE.Mesh(new THREE.SphereGeometry(0.22, 48, 32), PEARL()); pearl.position.y = 0.18; e.add(pearl);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.46, 12), gold); stem.position.y = 0.55; e.add(stem);
+    const cup = new THREE.Mesh(new THREE.SphereGeometry(0.228, 32, 12, 0, Math.PI * 2, 0, 0.55), gold); cup.position.y = 0.12; e.add(cup);
+    const bead = new THREE.Mesh(new THREE.SphereGeometry(0.04, 16, 12), gold); bead.position.y = 0.345; e.add(bead);
+    const pearl = new THREE.Mesh(new THREE.SphereGeometry(0.22, 48, 32), PEARL()); pearl.position.y = 0.12; e.add(pearl);
     e.position.x = x; g.add(e);
   }
   return g;
