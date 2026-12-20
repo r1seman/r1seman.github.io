@@ -171,9 +171,14 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const GOLD = () => new THREE.MeshPhysicalMaterial({ color: 0xf8dc98, metalness: 1, roughness: 0.12, clearcoat: 0.4, clearcoatRoughness: 0.1, envMapIntensity: 1.25 });
 const EMERALD = () => new THREE.MeshPhysicalMaterial({ color: 0x2c9c66, emissive: 0x0a3a24, emissiveIntensity: 0.35, metalness: 0.2, roughness: 0.02,
-  transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1, clearcoatRoughness: 0, specularIntensity: 1, envMapIntensity: 3, flatShading: true });
+  transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1, clearcoatRoughness: 0, specularIntensity: 1, envMapIntensity: 3, flatShading: true });
 const PEARL = () => new THREE.MeshPhysicalMaterial({ color: 0xeadcc4, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, iridescence: 0.6, iridescenceIOR: 1.6, sheen: 0.6, sheenColor: new THREE.Color(0xffe8cc), envMapIntensity: 1.2 });
 
+function facets(mesh) {
+  mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 1), new THREE.LineBasicMaterial({ color: 0xc8ffe2, transparent: true, opacity: 0.45, depthWrite: false })));
+  const core = new THREE.Mesh(mesh.geometry, new THREE.MeshBasicMaterial({ color: 0x7dffc0, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending }));
+  core.scale.setScalar(0.55); mesh.add(core); return mesh;
+}
 function brilliant(r = 0.38, seg = 8) {
   const pts = [[0.001, -r * 1.12], [r, -0.02], [r, 0.03], [r * 0.62, r * 0.46], [0.001, r * 0.46]].map(([x, y]) => new THREE.Vector2(x, y));
   const g = new THREE.LatheGeometry(pts, seg); g.computeVertexNormals(); return g;
@@ -187,7 +192,7 @@ function solitaire() {
   const pts = [];
   for (let i = 0; i <= 24; i++) { const a = i / 24 * Math.PI * 2; pts.push(new THREE.Vector2(1 + 0.07 * Math.cos(a) * (Math.cos(a) > 0 ? 1.15 : 0.8), 0.1 * Math.sin(a))); }
   const band = new THREE.Mesh(new THREE.LatheGeometry(pts, 160), gold); band.rotation.x = Math.PI / 2; g.add(band);
-  const gem = new THREE.Mesh(brilliant(0.4, 8), EMERALD()); gem.position.y = 1.62; g.add(gem);
+  const gem = facets(new THREE.Mesh(brilliant(0.4, 8), EMERALD())); gem.position.y = 1.62; g.add(gem);
   const basket = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.035, 16, 48), gold); basket.rotation.x = Math.PI / 2; basket.position.y = 1.3; g.add(basket);
   for (let i = 0; i < 4; i++) {
     const a = i / 4 * Math.PI * 2 + Math.PI / 4;
@@ -204,7 +209,7 @@ function pendant() {
   const chain = new THREE.CatmullRomCurve3([new THREE.Vector3(-1.6, 2.3, -0.3), new THREE.Vector3(-0.9, 1.3, 0), new THREE.Vector3(0, 0.75, 0.1), new THREE.Vector3(0.9, 1.3, 0), new THREE.Vector3(1.6, 2.3, -0.3)]);
   g.add(new THREE.Mesh(new THREE.TubeGeometry(chain, 120, 0.025, 8), gold));
   const bail = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.025, 12, 32), gold); bail.position.set(0, 0.68, 0.1); g.add(bail);
-  const gem = new THREE.Mesh(drop(10), EMERALD()); gem.position.set(0, 0.25, 0.1); g.add(gem);
+  const gem = facets(new THREE.Mesh(drop(10), EMERALD())); gem.position.set(0, 0.25, 0.1); g.add(gem);
   const cap = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.14, 16), gold); cap.position.set(0, 0.62, 0.1); cap.rotation.x = Math.PI; g.add(cap);
   g.userData.gem = gem; return g;
 }
