@@ -18,6 +18,7 @@ a{color:inherit}
 .w{max-width:1180px;margin:0 auto;padding:0 20px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600}
 .btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
+button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}
 .btn:focus-visible{outline:3px solid #6fc3c8;outline-offset:2px}
 section{padding:72px 0;border-top:1px solid var(--rule)}
 .lead{color:var(--mute);max-width:62ch;margin:0 0 32px}
@@ -170,7 +171,7 @@ footer{padding:28px 0;font-size:14px;color:var(--mute)}
   <div>
     <h2>Have a project in mind?</h2>
     <p class="lead" style="margin-bottom:24px">Send me a message with a few lines about your business. I'll reply the same day with ideas and a price.</p>
-    <a class="btn" href="mailto:maksdraganun@gmail.com?subject=Website%20project">Email me</a>
+    <div class="row"><button class="btn" id="cp" type="button">Copy email</button><a class="btn o" href="https://mail.google.com/mail/?view=cm&amp;to=maksdraganun@gmail.com&amp;su=Website%20project" target="_blank" rel="noopener">Open in Gmail</a></div>
   </div>
   <dl>
     <div><dt>Email</dt><dd><a href="mailto:maksdraganun@gmail.com">maksdraganun@gmail.com</a></dd></div>
@@ -179,5 +180,8 @@ footer{padding:28px 0;font-size:14px;color:var(--mute)}
 </div></section>
 <footer><div class="w">© 2026 Maksym D. · Web Developer</div></footer>
 
+<script>
+{const b=document.getElementById('cp');b.addEventListener('click',async()=>{const e='maksdraganun@gmail.com';try{await navigator.clipboard.writeText(e)}catch(_){const t=document.createElement('textarea');t.value=e;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy email',2000)})}
+</script>
 </body>
 </html>
