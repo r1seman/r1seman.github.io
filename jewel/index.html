@@ -175,7 +175,7 @@ const EMERALD = () => new THREE.MeshPhysicalMaterial({ color: 0x1b6e47, emissive
 const PEARL = () => new THREE.MeshPhysicalMaterial({ color: 0xeadcc4, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, iridescence: 0.6, iridescenceIOR: 1.6, sheen: 0.6, sheenColor: new THREE.Color(0xffe8cc), envMapIntensity: 1.2 });
 
 function facets(mesh) {
-  mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 1), new THREE.LineBasicMaterial({ color: 0xbff5d8, transparent: true, opacity: 0.3, depthWrite: false })));
+  mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 25), new THREE.LineBasicMaterial({ color: 0xbff5d8, transparent: true, opacity: 0.16, depthWrite: false })));
   const core = new THREE.Mesh(mesh.geometry, new THREE.MeshBasicMaterial({ color: 0x3fd48e, transparent: true, opacity: 0.1, depthWrite: false, blending: THREE.AdditiveBlending }));
   core.scale.setScalar(0.55); mesh.add(core); return mesh;
 }
