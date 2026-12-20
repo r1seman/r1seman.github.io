@@ -170,13 +170,13 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const GOLD = () => new THREE.MeshPhysicalMaterial({ color: 0xf8dc98, metalness: 1, roughness: 0.12, clearcoat: 0.4, clearcoatRoughness: 0.1, envMapIntensity: 1.25 });
-const EMERALD = () => new THREE.MeshPhysicalMaterial({ color: 0x2c9c66, emissive: 0x0a3a24, emissiveIntensity: 0.35, metalness: 0.2, roughness: 0.02,
-  transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1, clearcoatRoughness: 0, specularIntensity: 1, envMapIntensity: 3, flatShading: true });
+const EMERALD = () => new THREE.MeshPhysicalMaterial({ color: 0x1b6e47, emissive: 0x08301d, emissiveIntensity: 0.35, metalness: 0.2, roughness: 0.02,
+  transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1, clearcoatRoughness: 0, specularIntensity: 1, envMapIntensity: 3, flatShading: true });
 const PEARL = () => new THREE.MeshPhysicalMaterial({ color: 0xeadcc4, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, iridescence: 0.6, iridescenceIOR: 1.6, sheen: 0.6, sheenColor: new THREE.Color(0xffe8cc), envMapIntensity: 1.2 });
 
 function facets(mesh) {
-  mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 1), new THREE.LineBasicMaterial({ color: 0xc8ffe2, transparent: true, opacity: 0.45, depthWrite: false })));
-  const core = new THREE.Mesh(mesh.geometry, new THREE.MeshBasicMaterial({ color: 0x7dffc0, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending }));
+  mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 1), new THREE.LineBasicMaterial({ color: 0xbff5d8, transparent: true, opacity: 0.3, depthWrite: false })));
+  const core = new THREE.Mesh(mesh.geometry, new THREE.MeshBasicMaterial({ color: 0x3fd48e, transparent: true, opacity: 0.1, depthWrite: false, blending: THREE.AdditiveBlending }));
   core.scale.setScalar(0.55); mesh.add(core); return mesh;
 }
 function brilliant(r = 0.38, seg = 8) {
