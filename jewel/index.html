@@ -204,7 +204,8 @@ function pendant() {
   const chain = new THREE.CatmullRomCurve3([new THREE.Vector3(-1.6, 2.3, -0.3), new THREE.Vector3(-0.9, 1.3, 0), new THREE.Vector3(0, 0.75, 0.1), new THREE.Vector3(0.9, 1.3, 0), new THREE.Vector3(1.6, 2.3, -0.3)]);
   g.add(new THREE.Mesh(new THREE.TubeGeometry(chain, 120, 0.025, 8), gold));
   const bail = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.025, 12, 32), gold); bail.position.set(0, 0.68, 0.1); g.add(bail);
-  const gem = new THREE.Mesh(drop(10), EMERALD()); gem.position.set(0, 0.25, 0.1); g.add(gem);
+  const gm = EMERALD(); gm.transmission = 0.97; gm.thickness = 0.35; gm.emissiveIntensity = 0.15; gm.metalness = 0; gm.color.set(0x6fd3a0); gm.attenuationColor.set(0x1a7a4c); gm.attenuationDistance = 1.2; gm.envMapIntensity = 3.2;
+  const gem = new THREE.Mesh(drop(10), gm); gem.position.set(0, 0.25, 0.1); g.add(gem);
   const cap = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.14, 16), gold); cap.position.set(0, 0.62, 0.1); cap.rotation.x = Math.PI; g.add(cap);
   g.userData.gem = gem; return g;
 }
