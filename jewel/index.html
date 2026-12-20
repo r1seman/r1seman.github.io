@@ -169,10 +169,10 @@ footer{padding:50px 5vw 90px;display:flex;justify-content:space-between;gap:20px
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const GOLD = () => new THREE.MeshPhysicalMaterial({ color: 0xf0c987, metalness: 1, roughness: 0.16, clearcoat: 0.4, clearcoatRoughness: 0.1, envMapIntensity: 1.25 });
-const EMERALD = () => new THREE.MeshPhysicalMaterial({ color: 0x46e0a0, metalness: 0, roughness: 0, transmission: 1, thickness: 0.9, ior: 2.1,
-  attenuationColor: new THREE.Color(0x0a6a42), attenuationDistance: 0.9, specularIntensity: 1, envMapIntensity: 3, flatShading: true });
-const PEARL = () => new THREE.MeshPhysicalMaterial({ color: 0xf3e9d8, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08, iridescence: 0.6, iridescenceIOR: 1.6, sheen: 0.6, sheenColor: new THREE.Color(0xffe8cc), envMapIntensity: 1.2 });
+const GOLD = () => new THREE.MeshPhysicalMaterial({ color: 0xf8dc98, metalness: 1, roughness: 0.12, clearcoat: 0.4, clearcoatRoughness: 0.1, envMapIntensity: 1.25 });
+const EMERALD = () => new THREE.MeshPhysicalMaterial({ color: 0x5fe8b0, emissive: 0x0b5a3a, emissiveIntensity: 0.55, metalness: 0.1, roughness: 0.02, transmission: 0.55, thickness: 0.5, ior: 2.2,
+  attenuationColor: new THREE.Color(0x2fb97f), attenuationDistance: 3, specularIntensity: 1, envMapIntensity: 3, flatShading: true });
+const PEARL = () => new THREE.MeshPhysicalMaterial({ color: 0xeadcc4, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, iridescence: 0.6, iridescenceIOR: 1.6, sheen: 0.6, sheenColor: new THREE.Color(0xffe8cc), envMapIntensity: 1.2 });
 
 function brilliant(r = 0.38, seg = 8) {
   const pts = [[0.001, -r * 1.12], [r, -0.02], [r, 0.03], [r * 0.62, r * 0.46], [0.001, r * 0.46]].map(([x, y]) => new THREE.Vector2(x, y));
@@ -213,7 +213,7 @@ function earrings() {
     const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.03, 14, 48), gold); hoop.position.y = 0.95; e.add(hoop);
     const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.35, 10), gold); stem.position.y = 0.6; e.add(stem);
     const cup = new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2.4), gold); cup.position.y = 0.36; cup.rotation.x = Math.PI; e.add(cup);
-    const pearl = new THREE.Mesh(new THREE.SphereGeometry(0.3, 48, 32), PEARL()); pearl.position.y = 0.1; e.add(pearl);
+    const pearl = new THREE.Mesh(new THREE.SphereGeometry(0.22, 48, 32), PEARL()); pearl.position.y = 0.18; e.add(pearl);
     e.position.x = x; g.add(e);
   }
   return g;
@@ -234,7 +234,7 @@ function stage(canvas, kind, hero) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return; }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.3;
   const scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.03).texture;
   const cam = new THREE.PerspectiveCamera(hero ? 32 : 30, 1, 0.1, 50);
@@ -245,9 +245,11 @@ function stage(canvas, kind, hero) {
   const piv = new THREE.Group(); piv.add(obj); scene.add(piv);
   const sp = sparkles(hero ? 9 : 5, hero ? 2.6 : 2, kind === 'ring' ? 1.62 - c.y : 0); piv.add(sp);
   const sz = box.getSize(new THREE.Vector3()).length();
-  cam.position.set(0, 0.25 * sz, sz * (hero ? 1.75 : 1.65)); cam.lookAt(0, 0, 0);
+
   let mx = 0, my = 0, drag = null, spin = 0, vel = 0, visible = true;
-  const resize = () => { const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); };
+  const resize = () => { const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix();
+    const d = sz * 0.62 / Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) / Math.min(1, cam.aspect) * (hero ? 1.0 : 1.08);
+    cam.position.set(0, 0.18 * d, d); cam.lookAt(0, 0, 0); };
   new ResizeObserver(resize).observe(canvas); resize();
   new IntersectionObserver(es => visible = es[0].isIntersecting).observe(canvas);
   if (hero) {
