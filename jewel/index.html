@@ -170,15 +170,11 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const GOLD = () => new THREE.MeshPhysicalMaterial({ color: 0xf8dc98, metalness: 1, roughness: 0.12, clearcoat: 0.4, clearcoatRoughness: 0.1, envMapIntensity: 1.25 });
-const EMERALD = () => new THREE.MeshPhysicalMaterial({ color: 0x1b6e47, emissive: 0x08301d, emissiveIntensity: 0.35, metalness: 0.2, roughness: 0.02,
-  transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1, clearcoatRoughness: 0, specularIntensity: 1, envMapIntensity: 3, flatShading: true });
+const EMERALD = () => new THREE.MeshPhysicalMaterial({ color: 0x0f4a2e, emissive: 0x031a0e, emissiveIntensity: 0.3, metalness: 0.1, roughness: 0.02,
+  transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1, clearcoatRoughness: 0, specularIntensity: 1, envMapIntensity: 2.2, flatShading: true });
 const PEARL = () => new THREE.MeshPhysicalMaterial({ color: 0xeadcc4, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, iridescence: 0.6, iridescenceIOR: 1.6, sheen: 0.6, sheenColor: new THREE.Color(0xffe8cc), envMapIntensity: 1.2 });
 
-function facets(mesh) {
-  mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 25), new THREE.LineBasicMaterial({ color: 0xbff5d8, transparent: true, opacity: 0.16, depthWrite: false })));
-  const core = new THREE.Mesh(mesh.geometry, new THREE.MeshBasicMaterial({ color: 0x3fd48e, transparent: true, opacity: 0.1, depthWrite: false, blending: THREE.AdditiveBlending }));
-  core.scale.setScalar(0.55); mesh.add(core); return mesh;
-}
+function facets(mesh) { return mesh; }
 function brilliant(r = 0.38, seg = 8) {
   const pts = [[0.001, -r * 1.12], [r, -0.02], [r, 0.03], [r * 0.62, r * 0.46], [0.001, r * 0.46]].map(([x, y]) => new THREE.Vector2(x, y));
   const g = new THREE.LatheGeometry(pts, seg); g.computeVertexNormals(); return g;
