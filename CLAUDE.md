@@ -11,5 +11,5 @@ Served by GitHub Pages at https://r1seman.github.io from the `main` branch root.
 ## Site
 - Single static page: `index.html` (inline CSS, no build step, no frameworks).
 - Style: white + deep teal #0b5d63, fonts Libre Caslon Text (headings) + Inter (body). Must work in light and dark mode and on phones.
-- Contact block still has placeholders (email, Fiverr link) — replace when Maksym provides them.
+- Contact: email maksdraganun@gmail.com (Copy + Gmail buttons), Fiverr gig https://www.fiverr.com/s/50A3oa4.
 - After any change: check on a narrow (phone) width, then commit and push to `main`.
