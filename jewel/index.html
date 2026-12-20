@@ -248,7 +248,7 @@ function stage(canvas, kind, hero) {
 
   let mx = 0, my = 0, drag = null, spin = 0, vel = 0, visible = true;
   const resize = () => { const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix();
-    const d = sz * 0.62 / Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) / Math.min(1, cam.aspect) * (hero ? 1.0 : 1.08);
+    const d = sz * 0.62 / Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) / Math.min(1, cam.aspect) * (hero ? 0.82 : 0.72);
     cam.position.set(0, 0.18 * d, d); cam.lookAt(0, 0, 0); };
   new ResizeObserver(resize).observe(canvas); resize();
   new IntersectionObserver(es => visible = es[0].isIntersecting).observe(canvas);
