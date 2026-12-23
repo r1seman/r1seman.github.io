@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a table | Nonna Rosa Pizzeria</title>
+<meta name="description" content="Book a table at Nonna Rosa, Margate. Open Tuesday to Sunday, noon to 10pm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top red pad">
+<nav aria-label="Main"><a class="logo" href="./">Nonna Rosa</a><ul><li><a href="menu.html">Menu</a></li><li><a href="about.html">Our story</a></li><li><a href="visit.html" aria-current=page>Book a table</a></li></ul><button class="btn" type="button" id="cart">Order (<span id="count">0</span>)</button></nav>
+<h1>Come and eat</h1><span class="open" id="open"></span>
+</header>
+<main>
+<section class="pink pad sec split"><div><h2>Find us</h2><p class="lead">7 Harbour Parade, Margate. Look for the red door and follow the smell of woodsmoke.</p><ul class="hours"><li><span>Monday</span><b>Closed</b></li><li><span>Tuesday to Sunday</span><b>Noon to 10pm</b></li><li><span>Phone</span><b>01632 960123</b></li></ul></div>
+<form id="book"><h2 class="full" style="font-size:30px">Book a table</h2><label class="full" for="bn">Name<input id="bn" required maxlength="60" autocomplete="name"></label><label for="bd">Date<input id="bd" type="date" required></label><label for="bh">Time<select id="bh"></select></label><label class="full" for="bp">People<select id="bp"><option>1<option selected>2<option>3<option>4<option>5<option>6<option>7<option>8</select></label><button class="btn full">Book table</button><p class="msg full" id="bm" role="status"></p></form></section>
+</main>
+<footer class="wine pad foot"><div><a class="logo" href="./">Nonna Rosa</a><p>Tuesday to Sunday, noon to 10pm<br>7 Harbour Parade, Margate<br>01632 960123</p></div><div><small>Demo website: the restaurant is made up, and orders and bookings aren’t sent anywhere.</small><small>Website by <a href="../">Maksym D.</a></small></div></footer>
+<dialog id="bag" aria-labelledby="bt"><div class="dh"><h3 id="bt">Your order</h3><button class="x" type="button" id="close">Close</button></div>
+<p id="empty">Nothing here yet. The menu can fix that.</p><ul id="lines"></ul>
+<div id="pay"><div class="sum"><span>Total</span><span id="total"></span></div>
+<form id="order"><label class="full" for="on">Name<input id="on" required maxlength="60" autocomplete="name"></label><label class="full" for="op">Phone<input id="op" type="tel" required maxlength="20" autocomplete="tel"></label><label class="full" for="ot">Collect at<select id="ot"></select></label><button class="btn full">Place order</button></form></div><p class="msg" id="om" role="status"></p></dialog>
+<script src="app.js"></script>
+</body>
+</html>
