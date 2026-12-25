@@ -122,9 +122,18 @@ nav ul a:hover{color:var(--ink)}
 .tiles i{aspect-ratio:1;border-radius:6px}
 @media(max-width:860px){.wk{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;text-decoration:none;margin-bottom:44px}
+.feat img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.18)}
+.feat span{color:var(--mute)}
+.feat b{display:block;font:700 26px/1.2 "Libre Caslon Text",serif;color:var(--ink);margin-bottom:10px}
+.feat:hover b{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr);gap:16px}}
+</style>
 <section id="work"><div class="w">
   <h2>Recent work</h2>
   <p class="lead">Concept projects that show the kind of sites I build for different businesses.</p>
+  <a class="feat" href="shop/"><img src="shop/cover.jpg" width="1280" height="860" alt="Odd Glove shop homepage: printed hoodies and tees hanging from a yellow bus rail"><span><b>Odd Glove, a streetwear shop you can click through</b>Concept online shop with filters, product pages, colours, a size guide and a working bag. Try it.</span></a>
   <div class="wk">
     <figure><div class="br"><div class="bar"><i></i><i></i><i></i><span>fixitplumbing.co.uk</span></div>
       <div class="m2" style="background:#0f2a44;color:#fff"><div class="nv">FixIt Plumbing <span>☎ 24/7</span></div><h5>Emergency plumber in London — at your door in 60 minutes</h5><div class="ln" style="background:#ffffff33;width:80%"></div><div class="ln" style="background:#ffffff33;width:60%"></div><span class="chip" style="background:#f2a33a">Call now</span></div></div>
