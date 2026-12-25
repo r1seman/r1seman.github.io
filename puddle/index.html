@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-GB" data-rain="on" data-tone="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Puddle, a ramen bar that opens when it rains</title>
+<meta name="description" content="A 3D concept site for a made-up ramen bar. Spin the street, stop the rain, walk in under the curtain and pick a bowl. Designed and built by Maksym D.">
+<meta name="theme-color" content="#0e1b21">
+<meta property="og:title" content="Puddle, a ramen bar that opens when it rains">
+<meta property="og:description" content="Spin the street, stop the rain, walk in and pick a bowl. A 3D concept site by Maksym D.">
+<meta property="og:image" content="https://r1seman.github.io/puddle/cover.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c5 7 9 11 9 16a9 9 0 0 1-18 0C7 14 11 10 16 3z' fill='%23ff5a3c'/%3E%3C/svg%3E">
+<link rel="preload" href="a/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="a/zen.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Dela;src:url(a/dela.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Zen;src:url(a/zen.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Zen;src:url(a/zenb.woff2) format("woff2");font-weight:700;font-display:swap}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#fff1d6}
+@property --soft{syntax:"<color>";inherits:true;initial-value:#e3d9c4}
+@property --back{syntax:"<color>";inherits:true;initial-value:#0b1c24}
+@property --hot{syntax:"<color>";inherits:true;initial-value:#ff5a3c}
+@property --line{syntax:"<color>";inherits:true;initial-value:#fff1d640}
+:root{--ink:#fff1d6;--soft:#e3d9c4;--back:#0b1c24;--hot:#ff5a3c;--line:#fff1d640;--pad:clamp(1.15rem,4.6vw,4.5rem);--k:0;--f:0;transition:--ink .7s,--soft .7s,--back .7s,--hot .7s,--line .7s;background:#0e1b21;color:var(--ink);font:500 clamp(17px,11.6px + .42vw,22px)/1.55 Zen,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+:root[data-tone=day]{--ink:#14303a;--soft:#2b4650;--back:#c4e4ec;--hot:#b5301a;--line:#14303a4d}
+*{box-sizing:border-box;margin:0}
+body{overflow-x:hidden}
+#c{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;touch-action:pan-y;cursor:grab;outline:0}
+#c.grab{cursor:grabbing}#c.hot{cursor:pointer}
+/* keeps words readable where the picture runs behind them */
+.scrim{position:fixed;inset:0;height:100vh;height:100lvh;pointer-events:none;opacity:var(--k);background:linear-gradient(90deg,var(--back) 0,color-mix(in srgb,var(--back) 82%,transparent) 26%,transparent 56%)}
+header{position:fixed;z-index:5;inset:0 0 auto;padding:max(1rem,env(safe-area-inset-top)) var(--pad) 1rem;display:flex;align-items:center;gap:clamp(1rem,2.4vw,2rem);pointer-events:none}
+header>*{pointer-events:auto}
+nav,.name{border-radius:.3rem;background:color-mix(in srgb,var(--back) 72%,transparent)}
+nav{display:flex;gap:clamp(1rem,2.2vw,1.9rem);padding:0 1.1rem;margin-right:-1.1rem}
+.name{font:400 1.3rem/1 Dela,sans-serif;color:var(--ink);text-decoration:none;margin:0 auto 0 -1rem;padding:.72rem 1rem .8rem}
+.tab{font:700 1rem/1 Zen,sans-serif;color:var(--ink);background:none;border:0;padding:.85rem 0;cursor:pointer;text-decoration:none;white-space:nowrap}
+.tab:hover,.link:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+main{position:relative;z-index:2;pointer-events:none}
+main section{height:175vh;height:175svh}
+main section:first-child{height:125vh;height:125svh}
+main section:last-child{height:auto;min-height:100vh;min-height:100svh}
+.in{position:sticky;top:0;height:100vh;height:100svh;padding:5.5rem var(--pad) max(2.4rem,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+section:last-child .in{position:relative;height:auto;min-height:100vh;min-height:100svh}
+.in a,.in button,.in label{pointer-events:auto}
+h1,h2{font-family:Dela,sans-serif;font-weight:400;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(2.7rem,6.3vw,6.4rem);max-width:6.6em;letter-spacing:-.012em}
+h2{font-size:clamp(2rem,3.9vw,3.9rem);max-width:9em}
+p{color:var(--soft);max-width:26rem;text-wrap:pretty}
+h1+p,h2+p{margin-top:1.15rem}p+p{margin-top:.7rem}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;margin-top:1.7rem}
+.btn{font:400 1.06rem/1 Dela,sans-serif;color:var(--back);background:var(--ink);border:0;border-radius:.3rem;padding:1.05rem 1.35rem 1.1rem;cursor:pointer;min-width:11.4rem;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.link{font:700 1.06rem/1 Zen,sans-serif;color:var(--ink);background:none;border:0;padding:1rem 0;cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid var(--hot);outline-offset:4px;border-radius:.2rem}
+.hint{font-size:.97rem;margin-top:1.5rem}
+/* menu */
+fieldset{border:0;padding:0;margin-top:1.5rem;width:min(27rem,100%);min-width:0}
+fieldset label{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;padding:.8rem 0 .85rem;border-top:1px solid var(--line);cursor:pointer;position:relative}
+fieldset label:last-of-type{border-bottom:1px solid var(--line)}
+fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+fieldset b{font:400 1.22rem/1.25 Dela,sans-serif}
+fieldset .pr{font:400 1.22rem/1.25 Dela,sans-serif}
+fieldset .d{grid-column:1/-1;color:var(--soft);font-size:1rem;line-height:1.42;max-width:23rem}
+fieldset label:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}fieldset input:checked~b,fieldset input:checked~.pr{color:var(--hot)}
+fieldset label:has(:focus-visible){outline:3px solid var(--hot);outline-offset:2px}
+.note{font-size:.95rem;margin-top:.9rem}
+.dry{display:none}[data-rain=off] .wet{display:none}[data-rain=off] .dry{display:block}[data-rain=off] .dry.row{display:flex}
+.facts{margin-top:1.4rem;display:grid;gap:.95rem;max-width:25rem}
+.facts dt{font:400 1.08rem/1.3 Dela,sans-serif}.facts dd{margin:0;color:var(--soft)}
+#london{font-weight:700;color:var(--ink);margin-top:1.4rem}
+footer{margin-top:2.6rem;font-size:.95rem;color:var(--soft);max-width:26rem}
+footer a{color:var(--ink);font-weight:700;text-underline-offset:.2em}
+#bub{position:fixed;z-index:6;left:0;top:0;transform:translate(-50%,-90%);background:#fff1d6;color:#17313a;font-weight:700;padding:.55rem .85rem;border-radius:.3rem;opacity:0;transition:opacity .18s,transform .18s;pointer-events:none;white-space:nowrap}
+#bub.on{opacity:1;transform:translate(-50%,-110%)}
+.bare header,.bare main,.bare .scrim{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#load{position:fixed;z-index:10;inset:0;background:#0e1b21;color:#fff1d6;display:grid;place-content:center;justify-items:center;gap:1.6rem;transition:opacity .5s;--p:0}
+#load.off{opacity:0;pointer-events:none}
+#load svg{width:min(56vw,15rem);overflow:visible}#load ellipse{fill:none;stroke:#fff1d6;stroke-width:2;vector-effect:non-scaling-stroke;transform-origin:50% 50%}
+#load .full{fill:#ff5a3c;stroke:none;transform:scale(var(--p));transition:transform .5s}
+#load p{color:inherit;font-variant-numeric:tabular-nums}
+.no3d #c,.no3d #load,.no3d #rain,.no3d #sound,.no3d .hint{display:none}
+.no3d body{background:#0e1b21 url(cover.jpg) 70% 50%/cover fixed}.no3d .scrim{opacity:1}
+@media (max-width:760px),(max-aspect-ratio:86/100){
+ .in{justify-content:flex-end;padding-bottom:max(1.5rem,env(safe-area-inset-bottom))}
+ .scrim{opacity:1;background:linear-gradient(0deg,var(--back) calc(var(--f)*30%),color-mix(in srgb,var(--back) 88%,transparent) calc(30% + var(--f)*18%),color-mix(in srgb,var(--back) 45%,transparent) calc(46% + var(--f)*13%),transparent calc(60% + var(--f)*10%))}
+ h1{font-size:clamp(2.35rem,11.6vw,4.4rem);max-width:none}h2{font-size:clamp(1.8rem,8.4vw,3.2rem);max-width:none}
+ h1+p,h2+p{margin-top:.8rem}.row{margin-top:1.15rem}.hint{margin-top:.6rem}
+ fieldset{margin-top:.8rem;width:100%}fieldset label{padding:.62rem 0 .66rem}fieldset b,fieldset .pr{font-size:1.12rem}
+ fieldset .d{display:none}fieldset input:checked~.d{display:block}
+ .tab.wide{display:none}.name,nav{margin-left:-.5rem}nav{margin-right:-.5rem;margin-left:0}
+ .facts{margin-top:.9rem;gap:.55rem}#london{margin-top:.9rem}footer{margin-top:1.1rem}
+}
+@media (max-height:640px) and (max-width:760px){fieldset input:checked~.d{display:none}.note{display:none}}
+@media (min-width:761px) and (max-height:720px){fieldset label{padding:.5rem 0 .55rem}fieldset .d{font-size:.95rem}h1{font-size:clamp(2.7rem,5.2vw,5rem)}}
+@media (max-height:560px) and (min-aspect-ratio:86/100){.in{padding-top:3.9rem;padding-bottom:.9rem}header{padding-top:.5rem;padding-bottom:.5rem}h1{font-size:clamp(2rem,13.5vh,3.6rem)}h2{font-size:clamp(1.6rem,10vh,2.4rem)}fieldset{margin-top:.5rem;width:18rem}fieldset label{padding:.42rem 0 .46rem}fieldset .d,.hint{display:none}h1+p,h2+p{margin-top:.6rem}.row{margin-top:.8rem}.btn{padding:.85rem 1.2rem .9rem}.facts{margin-top:.7rem;gap:.35rem}#london{margin-top:.6rem}footer{margin-top:.8rem}}
+@media (prefers-reduced-motion:reduce){*,:root{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="-1" aria-label="A small ramen bar on a rainy street at night, drawn in 3D"></canvas>
+<div class="scrim"></div>
+<header>
+ <a class="name" href="#top" data-go="0">Puddle</a>
+ <nav><a class="tab" href="#menu" data-go="2">Menu</a>
+ <a class="tab wide" href="#find" data-go="3">Find us</a>
+ <button class="tab" id="sound" type="button" aria-pressed="false">Sound off</button></nav>
+</header>
+<main id="top">
+ <section><div class="in">
+  <h1>We open when it rains</h1>
+  <p class="wet">A five-seat ramen bar. First drop, the shutter goes up. Last drop, it comes down.</p>
+  <p class="dry">It’s dry, so we’re shut. Even the cat has gone quiet.</p>
+  <div class="row"><button class="btn" id="rain" type="button">Stop the rain</button><button class="link wet" type="button" data-go="1">Look inside</button></div>
+  <p class="hint wet">Drag to look around. Tap a puddle.</p>
+ </div></section>
+ <section id="inside"><div class="in">
+  <h2 class="wet">Five stools, one pot</h2>
+  <p class="wet">The broth goes on when the sky turns grey. By the time you’ve shaken your umbrella, it’s ready.</p>
+  <p class="wet">Sit anywhere. Every seat has a view of the pot.</p>
+  <h2 class="dry">Nobody’s in</h2>
+  <p class="dry">We only cook in the rain.</p>
+  <div class="row dry"><button class="btn" type="button" data-rainon>Make it rain</button></div>
+ </div></section>
+ <section id="menu"><div class="in">
+  <h2 class="wet">What’ll it be?</h2>
+  <fieldset class="wet"><legend class="sr">Pick a bowl</legend>
+   <label><input type="radio" name="b" checked><b>First Drop</b><span class="pr">£12</span><span class="d">Clear soy broth, rolled pork belly, soft egg, bamboo, nori.</span></label>
+   <label><input type="radio" name="b"><b>Thunder</b><span class="pr">£13</span><span class="d">Red miso, chilli oil, spiced pork mince, corn, a square of butter.</span></label>
+   <label><input type="radio" name="b"><b>Drizzle</b><span class="pr">£12</span><span class="d">Pale salt broth, chicken, yuzu peel, mizuna. Light and sharp.</span></label>
+   <label><input type="radio" name="b"><b>Moss</b><span class="pr">£11</span><span class="d">Mushroom and seaweed broth, tofu, shiitake, lotus root, spinach. Vegan.</span></label>
+  </fieldset>
+  <h2 class="dry">No rain, no ramen</h2>
+  <p class="dry">The pot is cold. You know what to do.</p>
+  <div class="row dry"><button class="btn" type="button" data-rainon>Make it rain</button></div>
+ </div></section>
+ <section id="find"><div class="in">
+  <h2>Follow the wet footprints</h2>
+  <dl class="facts">
+   <div><dt>Where</dt><dd>Corner of Drizzle Street and Drain Lane</dd></div>
+   <div><dt>When</dt><dd>First drop to last drop, any day it falls</dd></div>
+   <div><dt>Bookings</dt><dd>None. Bring an umbrella and queue under it.</dd></div>
+  </dl>
+  <p id="london">Look out of the window. Wet means open.</p>
+  <footer>Puddle isn’t a real bar. It’s a concept site by Maksym D., with every model and light built in code. London weather comes from <a href="https://open-meteo.com/">Open-Meteo</a>.<br><a href="../">See my other work</a></footer>
+ </div></section>
+</main>
+<div id="bub" role="status"></div><div class="sr" id="say" aria-live="polite"></div>
+<div id="load"><svg viewBox="0 0 200 70" aria-hidden="true"><ellipse class="full" cx="100" cy="35" rx="98" ry="33"/><ellipse cx="100" cy="35" rx="98" ry="33"/></svg><p>Waiting for rain, <span id="pc">0</span>%</p></div>
+<script type="module" src="a/puddle.js?v=1"></script>
+</body>
+</html>
