@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Booking bot demo: Tight Corner Barbers</title>
+<meta name="description" content="A demo booking assistant for a made-up barbershop. It answers questions, finds a free time and writes the appointment in the diary.">
+<meta name="theme-color" content="#1b3fae">
+<link rel="preload" href="f/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Anybody;src:url(f/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Pen;src:url(f/pen.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--blue:#1b3fae;--deep:#122a78;--red:#d8322b;--paper:#fffef8;--line:#c9d6ee;--ink:#14204a;--mute:#56628a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--blue);color:#fff;font:17px/1.5 Anybody,system-ui,sans-serif;font-stretch:88%;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;font-stretch:inherit;touch-action:manipulation}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+header{padding:40px 0 34px}
+h1{font-size:clamp(38px,6vw,78px);line-height:.98;font-weight:800;font-stretch:74%;letter-spacing:-.015em;margin:0;max-width:15ch;text-wrap:balance}
+header p{margin:18px 0 0;max-width:54ch;color:#dbe4ff}
+main.w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:start;padding-bottom:64px}
+/* chat */
+.chat{background:#eef2fb;color:var(--ink);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;height:720px}
+.chat h2{margin:0;padding:16px 20px;font-size:19px;line-height:1.25;background:#fff;display:flex;align-items:center;gap:14px}
+.chat h2 span{display:block;font-weight:400;font-size:15px;color:var(--mute)}
+.pole{width:14px;height:40px;border-radius:7px;flex:none;background:repeating-linear-gradient(135deg,#fff 0 6px,var(--red) 6px 12px,#fff 12px 18px,var(--blue) 18px 24px);box-shadow:inset 0 0 0 1px #0002}
+.log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:20px;display:flex;flex-direction:column;gap:10px;margin:0}
+.m{max-width:84%;padding:10px 15px;border-radius:18px;white-space:pre-line;overflow-wrap:break-word}
+.bot{background:#fff;align-self:flex-start;border-bottom-left-radius:5px}
+.me{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.typing{color:var(--mute)}
+.done{background:var(--deep);color:#fff;align-self:stretch;max-width:none;border-radius:14px;padding:16px 18px}
+.done b{display:block;font-size:22px;line-height:1.2;margin-bottom:4px}
+.done a{color:#ffd84d;display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 14px}
+.chips button{background:#fff;border:1.5px solid var(--blue);color:var(--blue);border-radius:99px;padding:9px 16px;min-height:44px;font-weight:600;font-variant-numeric:tabular-nums;text-align:left}
+.chips button:hover{background:var(--blue);color:#fff}
+form{display:flex;gap:8px;padding:14px 16px;background:#fff}
+form input{flex:1;border:1.5px solid #b8c5e4;border-radius:12px;padding:0 14px;height:48px;background:#fff;color:var(--ink)}
+form button{height:48px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:700;padding:0 20px}
+form button:hover{background:#b8231d}
+form .mic{background:#eef2fb;color:var(--ink);padding:0 14px}
+form .mic:hover{background:#dbe3f7}
+form .mic[aria-pressed=true]{background:#ffd84d}
+/* diary */
+.diary{background:var(--paper);color:var(--ink);border-radius:6px 6px 20px 20px;position:relative;padding:22px 22px 26px;box-shadow:0 10px 0 -4px #e6e9f2,0 18px 0 -8px #cdd5ea}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.dh h2{font-size:26px;line-height:1.1;font-stretch:78%;margin:0}
+.dh h2 span{display:block;font-size:15px;font-weight:400;font-stretch:88%;color:var(--mute);margin-top:4px}
+.dh div{display:flex;gap:8px}
+.dh button{width:46px;height:46px;border-radius:12px;border:1.5px solid #b8c5e4;background:transparent;color:var(--ink);font-size:20px}
+.dh button:hover:not(:disabled){background:#eef2fb}
+.dh button:disabled{opacity:.35;cursor:default}
+.page{position:relative;margin-left:58px;border-left:2px solid #ef9a96}
+.row{height:38px;border-top:1px solid var(--line);position:relative}
+.row time{position:absolute;left:-60px;top:-1px;width:50px;text-align:right;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ap{position:absolute;left:8px;right:4px;font:27px/1 Pen,cursive;color:#33458a;padding:5px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:flex;gap:10px;align-items:baseline;border-bottom:1.5px solid #33458a55}
+.ap small{font-size:22px;opacity:.85}
+.ap.new{color:var(--red);background:#ffe9a8;border-radius:4px;border-color:var(--red)}
+.ap.new b,.ap.new small{clip-path:inset(0 0 0 0)}
+.ap.w b,.ap.w small{animation:write .9s steps(18) both}.ap.w small{animation-delay:.7s}
+.ap.x{text-decoration:line-through;opacity:.5;color:#33458a;background:none;border-color:transparent;left:auto;width:45%}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.shut{font:34px/1.2 Pen,cursive;color:var(--red);padding:60px 20px;min-height:300px}
+.notes{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.notes li{background:#ffe477;color:#3c2f00;font:25px/1.1 Pen,cursive;padding:12px 16px;border-radius:2px;overflow-wrap:anywhere}
+.about{background:var(--deep);padding:52px 0 64px}
+.about .w{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.about h2{font-size:32px;line-height:1.1;font-stretch:76%;margin:0 0 12px}
+.about p{margin:0 0 12px;color:#dbe4ff;max-width:56ch}
+.about a{color:#ffd84d;text-underline-offset:4px}
+@media(max-width:900px){main.w{grid-template-columns:minmax(0,1fr)}.chat{height:min(640px,82svh)}.done a{display:inline-block;margin-top:8px;padding:6px 0}.about .w{grid-template-columns:minmax(0,1fr)}header{padding:28px 0 24px}.diary{padding:18px 14px 22px;scroll-margin-top:12px}form button{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <h1>The barber cuts. The bot books.</h1>
+  <p>Write to this shop like you would on Instagram. Ask a price, pick a time, change your mind. Watch the diary fill in.</p>
+</div></header>
+<main class="w">
+  <section class="chat" aria-label="Chat with the booking assistant">
+    <h2><i class="pole" aria-hidden="true"></i><span style="color:inherit;font:inherit">Tight Corner Barbers<span>Booking assistant, a demo for a made-up shop</span></span></h2>
+    <div class="log" id="log" role="log" aria-live="polite" tabindex="0" aria-label="Messages"></div>
+    <div class="chips" id="chips"></div>
+    <form id="f"><input id="t" name="message" autocomplete="off" maxlength="300" aria-label="Your message" placeholder="Your message…"><button type="button" class="mic" id="mic" aria-pressed="false" hidden>Speak</button><button>Send</button></form>
+  </section>
+  <section class="diary" id="diary" aria-label="The shop’s diary">
+    <div class="dh"><h2 id="dt"></h2><div><button id="pv" aria-label="Previous day">‹</button><button id="nx" aria-label="Next day">›</button></div></div>
+    <div class="page" id="pg"></div>
+    <ul class="notes" id="notes" aria-label="Notes for the barber"></ul>
+  </section>
+</main>
+<section class="about"><div class="w">
+  <div><h2>What is real here</h2><p>The shop, prices and customers are made up. This demo follows written rules inside your browser, and your messages are not sent to me or saved. The Speak button uses your browser’s own speech service.</p></div>
+  <div><h2>What a live one does</h2><p>It uses an AI model, so it handles messier questions, and it checks your real calendar before it offers a time. Anything it is not sure about goes to you.</p><p><a href="mailto:maksdraganun@gmail.com?subject=Booking%20bot">Email me about a bot for your shop</a> or <a href="../">see my other work</a>.</p></div>
+</div></section>
+<script src="bot.js"></script>
+</body>
+</html>
