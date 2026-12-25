@@ -95,7 +95,7 @@ function step(pre){ // next question in a booking
  if(st.move)return finish(P);
  if(!st.who){st.wait="n";return Q(P+cap(ds(st.d)).replace(/^(\w+) (\d+) (\w+)$/,"$1 $2 $3")+" at "+tm(st.pick)+" is free. What name should I put it under?")}
  return finish(P)}
-function offer(t,o){st.off=o.slice(0,4);st.last=st.d;st.wait="t";return Q(t,st.off.map(tm))}
+function offer(t,o){st.off=o.slice(0,4);st.last=st.d;st.wait="t";const L=st.off.map(tm);return Q(t.replace(/:$/," "+(L.length>1?L.slice(0,-1).join(", ")+" or "+L[L.length-1]:L[0])+"."),L)}
 function finish(P){const sv=S[st.s],l=list(st.d);if(st.move){mine.a.x=true;mine.a.neu=false}
  const a={t:st.pick,m:sv.m,s:st.s,n:st.who||mine.n,neu:true,fresh:true};l.push(a);const mv=st.move;mine={a,d:st.d,n:a.n,s:st.s};view=st.d;draw();a.fresh=false;
  const r={t:P?P.trim():"",card:{h:(mv?"Moved. ":"Booked. ")+cap(ds(mine.d))+", "+tm(a.t),p:cap(sv.n[0])+sv.n.slice(1)+" for "+a.n+", £"+sv.p+". 14 Corner Row, E8. If you can’t make it, just tell me here."},c:["I need to move it","Cancel it"]};
@@ -112,7 +112,7 @@ function reply(raw){
  if(/\b(dye|dying|colou?r|bleach|perm|wax|eyebrow|brows|threading|massage|braid|cornrow|dreads|locs|extensions|wig|piercing|discount|refund|student|gift ?card|voucher|job|vacanc|complain|allerg)/.test(x)||/\bfree (hair|cut|fade|trim|shave|beard)/.test(x))return hand(raw,"That’s one for Sam, so I’ve left him a note in the diary. He’ll reply between cuts.");
  if(/\b(human|real person|speak to|talk to|call me|ring me|ask sam|tell sam|is sam)\b/.test(x)&&!nm)return hand(raw,"I’ve left Sam a note and he’ll get back to you between cuts.");
  if(/\bare you (a |an )?(bot|robot|ai|real|human)|is this (a |an )?(bot|robot|ai|real)/.test(x))ans.push("I’m the shop’s booking assistant, not a person. Sam cuts, I look after the diary.");
- if(/\b(how much|price|prices|cost|costs|charge|£|quid|how long)\b/.test(x)){if(sv){const v=S[sv];ans.push("A "+v.n+" is £"+v.p+" and takes "+(v.m===60?"an hour":v.m+" minutes")+".")}else ans.push(PR())}
+ if(/\b(how much|price|prices|cost|costs|charge|£|quid|how long)\b/.test(x)){if(sv){st.hs=sv;const v=S[sv];ans.push("A "+v.n+" is £"+v.p+" and takes "+(v.m===60?"an hour":v.m+" minutes")+".")}else ans.push(PR())}
  if(/\b(what time|when) (do|are|does) (you|u|the shop)\b.*\b(open|close|shut)|\bopening (hours|times)|\bhours\b|\b(are|r) (you|u|ya) (open|closed)|\bopen (on|today|tomorrow|this|sun|mon|tue|wed|thu|fri|sat)/.test(x)){topic="h";if(d){st.hint=d;const h=hours(d);ans.push(h?"Yes, "+ds(d)+" we’re open "+tm(h[0])+" to "+tm(h[1])+".":"No, we’re closed "+(/^to/.test(ds(d))?ds(d):"on "+ds(d))+".")}else ans.push(HR)}
  else if(topic==="h"&&/\b(what|how) about|^ and /.test(x)&&d&&!sv&&!c&&!st.s){st.hint=d;const h=hours(d);return Q(h?cap(ds(d)).replace(/^To/,"To")+" we’re open "+tm(h[0])+" to "+tm(h[1])+".":"We’re closed "+on(d)+".",["Book a haircut"])}
  if(/\b(where|address|location|directions|postcode|find you)\b/.test(x))ans.push("We’re at 14 Corner Row, E8, next to the launderette.");
@@ -137,6 +137,8 @@ function reply(raw){
  if(st.wait==="t"&&!got){if((z=x.match(/\b(second|2nd|third|3rd|fourth|4th) ?(one|time|slot)?\b/))&&st.off[({second:1,"2nd":1,third:2,"3rd":2,fourth:3,"4th":3})[z[1]]]!=null){st.at=st.off[({second:1,"2nd":1,third:2,"3rd":2,fourth:3,"4th":3})[z[1]]];got=true}else if(/\b(first|earlier) ?(one|time|slot)?\b/.test(x)){st.at=st.off[0];got=true}else if(/\b(last|later|latest) ?(one|time|slot)?\b/.test(x)){st.at=st.off[st.off.length-1];got=true}else if(yes&&st.off.length===1){st.at=st.off[0];got=true}else if(yes)return Q("Which one suits you?",st.off.map(tm));else if(no){st.d=null;st.at=null;st.w=null;st.wait="d";return Q("No problem. Is another day better?",dayChips())}}
  if(got)topic=null;
  if(st.wait==="t"&&!got&&!isQ&&!nm){const g=name(raw,true);if(g){st.who=g;return Q("Thanks, "+g+". Which time suits you?",st.off.map(tm))}}
+ if(!st.s&&st.hs&&(got||want)){st.s=st.hs;st.hs=null}
+ if(st.wait==="s"&&!got&&!want&&!isQ&&!nm&&!no&&raw.length<25&&!/\?/.test(raw))return Q("Sorry, which one would you like?",SC);
  if(got||want)return step(ans.join(" "));
  if(isQ){if(inFlow){const n=step("");n.t=ans.join(" ")+"\n\n"+n.t;return n}return Q(ans.join(" "),sv?["Book a "+S[sv].n,"When are you open?"]:["Book a haircut","Any space tomorrow?"])}
  if(no){reset();return Q("No problem. Write any time.")}
