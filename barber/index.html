@@ -96,8 +96,9 @@ form .mic[aria-pressed=true]{background:#ffd84d}
 </main>
 <section class="about"><div class="w">
   <div><h2>This is a test bot</h2><p>The shop, prices and customers are made up. The test bot follows written rules inside your browser, so an unusual question can confuse it. Your messages are not sent to me or saved. The Speak button uses your browser’s own speech service.</p></div>
-  <div><h2>The real one runs on AI</h2><p>It talks like Claude or ChatGPT, but knows your shop. It replies in the customer’s language, copes with typos and slang, and checks your calendar before it offers a time. If it isn’t sure, it asks you. It can live on your website or on WhatsApp.</p><p>I haven’t built a full one for a client yet, so you’d be the first.</p><p><a href="mailto:maksdraganun@gmail.com?subject=Booking%20bot">Email me about a bot for your business</a> or <a href="../">see my other work</a>.</p></div>
+  <div><h2>The real one runs on AI</h2><p>It talks like Claude or ChatGPT, but knows your shop. It replies in the customer’s language, copes with typos and slang, and checks your calendar before it offers a time. If it isn’t sure, it asks you. It can live on your website or on WhatsApp.</p><p>I haven’t built a full one for a client yet, so you’d be the first.</p><p id="reach"><a href="mailto:maksdraganun@gmail.com?subject=Booking%20bot">Email me about a bot for your business</a> or <a href="../">see my other work</a>.</p></div>
 </div></section>
+<script>if(/[?&]demo/.test(location.search))document.getElementById("reach").remove()</script>
 <script src="bot.js"></script>
 </body>
 </html>
