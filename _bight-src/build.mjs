@@ -11,6 +11,7 @@ put('quote','Quote list | Bight & Becket','Collect sizes and quantities, then se
 put('edit','Edit a product | Bight & Becket','How a team without developers would change a product page.',V.edit);
 put('about','About this concept | Bight & Becket','What works for real in this concept site and what is only for show.',V.about);
 fs.writeFileSync(OUT+'/g.svg','<svg xmlns="http://www.w3.org/2000/svg">'+PRODUCTS.map(p=>{const[k,...a]=p.dr;return`<symbol id="${p.id}" viewBox="${p.tb.join(' ')}">${DRAW[k](...a).svg}</symbol>`}).join('')+'</svg>');
+fs.copyFileSync('cover.jpg',OUT+'/cover.jpg');
 fs.copyFileSync('node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2',OUT+'/archivo.woff2');
 const b={bundle:true,minify:true,format:'esm',target:'es2022',external:[]};
 await build({...b,entryPoints:['src/app.js'],outfile:OUT+'/app.js'});await build({...b,entryPoints:['src/spin.js'],outfile:OUT+'/spin.js'});await build({entryPoints:['src/s.css'],minify:true,external:['*.woff2'],outfile:OUT+'/s.css',bundle:true});

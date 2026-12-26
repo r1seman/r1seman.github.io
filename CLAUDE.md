@@ -13,4 +13,4 @@ Served by GitHub Pages at https://r1seman.github.io from the `main` branch root.
 - Style: white + deep teal #0b5d63, fonts Libre Caslon Text (headings) + Inter (body). Must work in light and dark mode and on phones.
 - Contact: email maksdraganun@gmail.com (Copy + Gmail buttons), Fiverr gig https://www.fiverr.com/s/50A3oa4.
 - After any change: check on a narrow (phone) width, then commit and push to `main`.
-- `bight/` (marine rigging catalog concept, unlisted) is generated. Edit `_bight-src/src`, then `cd _bight-src && npm i && node build.mjs`.
+- `bight/` (marine rigging catalog concept, shown in Work) is generated. Edit `_bight-src/src`, then `cd _bight-src && npm i && node build.mjs`.
