@@ -1,0 +1,16 @@
+import fs from 'fs';import path from 'path';import {build} from 'esbuild';
+import {GROUPS,INDUSTRIES,PRODUCTS,byId} from './src/data.js';import {DRAW} from './src/draw.js';import * as V from './src/pages.js';
+const OUT=process.argv[2]||'../bight';fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT,{recursive:true});
+const put=(d,title,desc,main,o={})=>{const root=d?'../'.repeat(d.split('/').length):'';fs.mkdirSync(path.join(OUT,d),{recursive:true});fs.writeFileSync(path.join(OUT,d,'index.html'),V.shell({root,title,desc,main:main(root),...o}).replace(/>\n+</g,'>\n<'))};
+put('','Bight & Becket: mooring, towing and lifting gear (concept)','Concept catalog site for a mooring, towing and lifting gear supplier. Product pages with drawings that follow the size you pick.',V.home);
+for(const g of GROUPS)put(g.id,g.n+' | Bight & Becket',g.t,r=>V.listing(r,PRODUCTS.filter(p=>p.g===g.id),{h:g.n,t:g.long}),{cur:g.id});
+for(const g of INDUSTRIES)put('for/'+g.id,g.n+' | Bight & Becket',g.t,r=>V.listing(r,g.p.map(byId),{h:g.n,t:g.t,filter:0}));
+for(const p of PRODUCTS)put('gear/'+p.id,p.n+' | Bight & Becket',p.s,r=>V.product(r,p),{cur:p.g});
+put('downloads','Spec sheets and CAD files | Bight & Becket','Printable spec sheets for every product, and CAD drawings for customers.',V.downloads);
+put('quote','Quote list | Bight & Becket','Collect sizes and quantities, then send them in one message.',V.quote);
+put('edit','Edit a product | Bight & Becket','How a team without developers would change a product page.',V.edit);
+put('about','About this concept | Bight & Becket','What works for real in this concept site and what is only for show.',V.about);
+fs.writeFileSync(OUT+'/g.svg','<svg xmlns="http://www.w3.org/2000/svg">'+PRODUCTS.map(p=>{const[k,...a]=p.dr;return`<symbol id="${p.id}" viewBox="${p.tb.join(' ')}">${DRAW[k](...a).svg}</symbol>`}).join('')+'</svg>');
+fs.copyFileSync('node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2',OUT+'/archivo.woff2');
+const b={bundle:true,minify:true,format:'esm',target:'es2022',external:[]};
+await build({...b,entryPoints:['src/app.js'],outfile:OUT+'/app.js'});await build({...b,entryPoints:['src/spin.js'],outfile:OUT+'/spin.js'});await build({entryPoints:['src/s.css'],minify:true,external:['*.woff2'],outfile:OUT+'/s.css',bundle:true});
