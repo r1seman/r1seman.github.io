@@ -42,13 +42,15 @@ a:hover{color:var(--carmine)}
 .look .big{grid-column:1/8;grid-row:1/3}
 .look .txt{grid-column:8/13;grid-row:1;align-self:start;padding-left:clamp(0px,2vw,32px)}
 .look .txt p{margin-top:16px}
+.ph{display:contents}
 .look .small{grid-column:9/13;grid-row:2}
 .look.flip .big{grid-column:6/13}
 .look.flip .txt{grid-column:1/6;padding-left:0}
 .look.flip .small{grid-column:1/5}
 
 .make{margin-top:clamp(88px,13vw,208px);background:var(--sky);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);align-items:stretch}
-.frame{position:relative;aspect-ratio:4/5;overflow:hidden;touch-action:pan-y;width:100%;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.frame{position:relative;overflow:hidden;touch-action:pan-y;width:100%;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.frame::before{content:"";display:block;padding-top:125%}
 .frame.on{cursor:grabbing}
 .frame>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .frame .toile{clip-path:inset(0 0 0 calc(100% - var(--a)))}
@@ -91,9 +93,10 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bac
  .bar{padding-top:16px;gap:4px 20px}.bar p{width:100%;max-width:none}
  .lead{right:auto;left:var(--pad);bottom:20px;max-width:17ch;font-size:1rem}
  .look,.look.flip{grid-template-columns:repeat(6,minmax(0,1fr))}
- .look .big,.look.flip .big{grid-column:1/-1;grid-row:auto}
+ .ph{display:flex;gap:10px;grid-column:1/-1;margin:0 calc(-1*var(--pad));padding:0 var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .ph::-webkit-scrollbar{display:none}
+ .look .ph img{flex:0 0 86%;width:86%;scroll-snap-align:start}
  .look .txt,.look.flip .txt{grid-column:1/-1;grid-row:auto;padding:20px 0 28px}
- .look .small{grid-column:3/-1;grid-row:auto}.look.flip .small{grid-column:1/5}
  .make{grid-template-columns:minmax(0,1fr)}
  .say{gap:24px;padding-top:28px;flex-direction:column}
  .say h2{display:none}
@@ -117,19 +120,25 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bac
 <main>
 <div id="work">
 <section class="look" aria-labelledby="l1">
- <img class="big" src="red-close.webp" width="1000" height="1250" loading="lazy" alt="Close view of the carmine bodice, waistband and gathers">
+ <div class="ph">
+  <img class="big" src="red-close.webp" width="1000" height="1250" loading="lazy" alt="Close view of the carmine bodice, waistband and gathers">
+  <img class="small" src="red.webp" width="1000" height="1250" loading="lazy" alt="The carmine dress, full length">
+ </div>
  <div class="txt"><h2 id="l1">Carmine</h2><p>Silk crepe, 2026. A full circle of cloth gathered into a waist two hands wide. The bodice stands on its own, so the skirt can move.</p></div>
- <img class="small" src="red.webp" width="1000" height="1250" loading="lazy" alt="The carmine dress, full length">
 </section>
 <section class="look flip" aria-labelledby="l2">
- <img class="big" src="cape.webp" width="1000" height="1250" loading="lazy" alt="Moss green wool cape on a tailor's form in front of pink paper">
+ <div class="ph">
+  <img class="big" src="cape.webp" width="1000" height="1250" loading="lazy" alt="Moss green wool cape on a tailor's form in front of pink paper">
+  <img class="small" src="cape-back.webp" width="1000" height="1250" loading="lazy" alt="Close view of the gathers at the back of the cape's neck">
+ </div>
  <div class="txt"><h2 id="l2">Moss</h2><p>Boiled wool, 2026. One piece of cloth, one cut down the front, no side seams. The weight of the hem does the shaping.</p></div>
- <img class="small" src="cape-back.webp" width="1000" height="1250" loading="lazy" alt="Close view of the gathers at the back of the cape's neck">
 </section>
 <section class="look" aria-labelledby="l3">
- <img class="big" src="blue.webp" width="1000" height="1250" loading="lazy" alt="Ink blue draped dress on a tailor's form in front of orange paper">
+ <div class="ph">
+  <img class="big" src="blue.webp" width="1000" height="1250" loading="lazy" alt="Ink blue draped dress on a tailor's form in front of orange paper">
+  <img class="small" src="blue-close.webp" width="1000" height="1250" loading="lazy" alt="Close view of the brass shoulder clasps and the folds between the shoulder and the waist">
+ </div>
  <div class="txt"><h2 id="l3">Ink</h2><p>Crepe de chine, 2026. A straight tube of cloth held by two brass clasps and a gathered waist. Everything in between falls the way it wants.</p></div>
- <img class="small" src="blue-close.webp" width="1000" height="1250" loading="lazy" alt="Close view of the brass shoulder clasps and the folds between the shoulder and the waist">
 </section>
 </div>
 
@@ -182,14 +191,24 @@ r.oninput=()=>{cancelAnimationFrame(an);set(+r.value)};
 b.forEach(x=>x.onclick=()=>run(+x.dataset.v,7));
 // Drag on the picture: the seam stays under the finger, a quick flick goes on to the next stage.
 let g=null;
-f.onpointerdown=e=>{if(e.button||g)return;cancelAnimationFrame(an);g={id:e.pointerId,x0:e.clientX,x:e.clientX,v:V,dir:0,s:[[e.timeStamp,e.clientX]]};try{f.setPointerCapture(e.pointerId)}catch(_){}f.classList.add("on")};
-f.onpointermove=e=>{if(!g||e.pointerId!==g.id)return;g.x=e.clientX;const dx=g.x-g.x0;g.s.push([e.timeStamp,g.x]);while(g.s.length>2&&e.timeStamp-g.s[0][0]>120)g.s.shift();
+const down=(x,t)=>{cancelAnimationFrame(an);g={x0:x,v:V,dir:0,s:[[t,x]]};f.classList.add("on")};
+const move=(x,t)=>{const dx=x-g.x0;g.s.push([t,x]);while(g.s.length>2&&t-g.s[0][0]>120)g.s.shift();
  if(!g.dir){if(Math.abs(dx)<4)return;g.dir=(g.v<=0&&dx>0)||f.classList.contains("rev")?1:-1}
  const v=g.v+g.dir*dx/f.clientWidth*100;f.classList.toggle("rev",g.dir>0&&v>0&&v<100);set(g.dir>0?Math.min(100,v):v)};
-const end=e=>{if(!g||e.pointerId!==g.id)return;const q=g;g=null;f.classList.remove("on");if(!q.dir)return;
+const up=()=>{if(!g)return;const q=g;g=null;f.classList.remove("on");if(!q.dir)return;
  const a=q.s[0],z=q.s[q.s.length-1],sp=q.dir*(z[1]-a[1])/Math.max(1,z[0]-a[0]);
  if(Math.abs(sp)>.25&&V%100)run(sp>0?Math.ceil(V/100)*100:Math.floor(V/100)*100,3)};
-f.onpointerup=f.onpointercancel=end;
+// fingers
+let tx=0,ty=0,way=0;
+f.addEventListener("touchstart",e=>{if(e.touches.length>1){up();way=2;return}const p=e.touches[0];tx=p.clientX;ty=p.clientY;way=0},{passive:true});
+f.addEventListener("touchmove",e=>{if(way===2)return;const p=e.touches[0],dx=p.clientX-tx,dy=p.clientY-ty;
+ if(!way){if(Math.abs(dx)<3&&Math.abs(dy)<3)return;if(Math.abs(dy)>Math.abs(dx)*1.3){way=2;return}way=1;down(tx,e.timeStamp)}
+ if(e.cancelable)e.preventDefault();move(p.clientX,e.timeStamp)},{passive:false});
+f.addEventListener("touchend",up);f.addEventListener("touchcancel",up);
+// mouse and pen
+f.onpointerdown=e=>{if(e.pointerType==="touch"||e.button)return;down(e.clientX,e.timeStamp);f.setPointerCapture(e.pointerId)};
+f.onpointermove=e=>{if(g&&e.pointerType!=="touch")move(e.clientX,e.timeStamp)};
+f.onpointerup=f.onpointercancel=e=>{if(e.pointerType!=="touch")up()};
 set(0);
 </script>
 </body>

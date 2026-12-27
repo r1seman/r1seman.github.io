@@ -118,7 +118,7 @@ footer{padding:50px 5vw 90px;display:flex;justify-content:space-between;gap:20px
   </div>
   <div class="ringwrap reveal">
     <div class="halo"></div>
-    <canvas id="hero3d" aria-label="3D solitaire ring"></canvas>
+    <canvas id="hero3d" role="img" aria-label="3D solitaire ring"></canvas>
   </div>
   <div class="scroll">Scroll to discover</div>
 </header>
@@ -257,9 +257,15 @@ function stage(canvas, kind, hero) {
   new ResizeObserver(resize).observe(canvas); resize();
   new IntersectionObserver(es => visible = es[0].isIntersecting).observe(canvas);
   if (hero) {
-    addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; if (drag !== null) { vel = (e.clientX - drag) * 0.01; spin += vel; drag = e.clientX; } });
-    canvas.addEventListener('pointerdown', e => { drag = e.clientX; vel = 0; canvas.style.cursor = 'grabbing'; });
-    for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { drag = null; canvas.style.cursor = 'grab'; });
+    addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; if (drag !== null) { vel = (e.clientX - drag) * 0.01; spin += vel; drag = e.clientX; } });
+    canvas.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; drag = e.clientX; vel = 0; canvas.style.cursor = 'grabbing'; });
+    for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (e.pointerType === 'touch') return; drag = null; canvas.style.cursor = 'grab'; });
+    // fingers: sideways turns the ring, up and down scrolls the page
+    let tx = 0, ty = 0, way = 0;
+    canvas.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; way = 0; }, { passive: true });
+    canvas.addEventListener('touchmove', e => { const p = e.touches[0]; if (way === 2) return;
+      if (!way) { const dx = Math.abs(p.clientX - tx), dy = Math.abs(p.clientY - ty); if (dx < 3 && dy < 3) return; way = dy > dx * 1.3 ? 2 : 1; if (way === 2) return; }
+      if (e.cancelable) e.preventDefault(); vel = (p.clientX - tx) * 0.012; spin += vel; tx = p.clientX; }, { passive: false });
   } else {
     const card = canvas.closest('.card');
     card.addEventListener('pointerenter', () => vel = 0.08);
