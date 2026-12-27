@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ilse Varrow, a fashion portfolio concept</title>
+<meta name="description" content="Website concept for a fashion designer's portfolio. Design by Maksym D.">
+<meta property="og:title" content="Ilse Varrow, a fashion portfolio concept">
+<meta property="og:description" content="Work, process and creative direction for an invented fashion designer. Design by Maksym D.">
+<meta property="og:image" content="https://r1seman.github.io/varrow/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="bs.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Big Shoulders Display";src:url(bs.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Familjen Grotesk";src:url(fg.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--ink:#141B4D;--carmine:#C4152C;--sky:#99A6D8;--pink:#E3BABC;--clay:#CE6D29;--moss:#3E5A3A;--pad:clamp(20px,4.2vw,64px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.55 "Familjen Grotesk",system-ui,sans-serif}
+img,svg{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;font-weight:300;margin:0;line-height:.92;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(3.4rem,9vw,8.5rem);font-weight:200}
+h3{font-size:clamp(2.5rem,4.6vw,4.4rem)}
+p{margin:0;max-width:42ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:var(--carmine)}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+.hero{position:relative;height:100svh;min-height:600px;max-height:1200px;overflow:hidden;background:var(--sky);color:#fff}
+.hero .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 60%}
+.hero h1{position:absolute;inset:0 var(--pad);display:flex;justify-content:space-between;align-items:center;font-weight:200;font-size:min(31vw,74svh);line-height:.8;letter-spacing:-.012em;white-space:nowrap;padding-bottom:2svh}
+.hero h1 span:last-child{margin-right:-.02em}
+.bar{position:absolute;z-index:3;color:var(--ink);inset:0 0 auto;padding:20px var(--pad);display:flex;gap:10px 28px;flex-wrap:wrap;font-size:.98rem}
+.bar p{margin-right:auto;max-width:32ch}
+.bar a{text-decoration:none}.bar a:hover{color:var(--ink);text-decoration:underline}
+.lead{position:absolute;z-index:3;color:var(--ink);right:var(--pad);bottom:28px;font-size:1.1rem;max-width:25ch}
+
+.look{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 clamp(12px,1.6vw,24px);padding:clamp(72px,11vw,176px) var(--pad) 0;align-items:end}
+.look img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.look .big{grid-column:1/8;grid-row:1/3}
+.look .txt{grid-column:8/13;grid-row:1;align-self:start;padding-left:clamp(0px,2vw,32px)}
+.look .txt p{margin-top:16px}
+.look .small{grid-column:9/13;grid-row:2}
+.look.flip .big{grid-column:6/13}
+.look.flip .txt{grid-column:1/6;padding-left:0}
+.look.flip .small{grid-column:1/5}
+
+.make{margin-top:clamp(88px,13vw,208px);background:var(--sky);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);align-items:stretch}
+.frame{position:relative;aspect-ratio:4/5;overflow:hidden;touch-action:pan-y;width:100%}
+.frame>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame .toile{clip-path:inset(0 0 0 calc(100% - var(--a)))}
+.frame .dress{clip-path:inset(0 0 0 calc(100% - var(--b)))}
+.frame i{width:2px;background:#fff;left:calc(100% - var(--c));right:auto;opacity:var(--o)}
+.say{padding:clamp(40px,6vw,96px) var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.say .now{min-height:9.5em}
+.say .now h3{margin-bottom:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px}
+.steps button{font:inherit;color:inherit;background:none;border:0;padding:8px 0;cursor:pointer;text-align:center}
+.steps button:first-child{text-align:left}.steps button:last-child{text-align:right}
+.steps button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.3em}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:0;cursor:grab;--t:var(--ink)}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--t)}
+input[type=range]::-moz-range-track{height:1px;background:var(--t)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--ink);margin-top:-17px;border:0}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:var(--ink);border:0}
+
+.dir{padding:clamp(88px,13vw,208px) var(--pad) 0}
+.dir header{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 5vw;align-items:end;margin-bottom:clamp(32px,5vw,72px)}
+.pairs{list-style:none;margin:0;padding:0}
+.pairs li{display:grid;grid-template-columns:5fr 3fr 4fr;align-items:center;gap:0 clamp(16px,3vw,48px)}
+.pairs li+li{margin-top:clamp(12px,1.6vw,24px)}
+.pairs span{display:block;height:clamp(110px,17vw,260px);background-size:cover;background-position:50% 62%}
+.pairs h3{font-size:clamp(1.9rem,4vw,3.8rem);line-height:1}
+
+.end{padding:clamp(96px,14vw,224px) var(--pad) clamp(40px,5vw,72px)}
+.end .who{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 5vw;align-items:end}
+.end .who a{font:200 clamp(3.4rem,9vw,8.5rem)/.92 "Big Shoulders Display",sans-serif;text-decoration-thickness:2px;text-underline-offset:.12em}
+.end footer{margin-top:clamp(56px,8vw,128px);padding-top:18px;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;font-size:.98rem}
+.end footer p{max-width:none}
+
+@media (max-width:820px){
+ .hero h1{flex-direction:column;justify-content:flex-start;align-items:flex-start;font-size:min(50vw,34svh);line-height:.82;padding-top:112px;gap:0}
+ .hero h1 span:last-child{align-self:flex-end;margin-right:-.01em}
+ .hero .layer{object-position:50% 100%}
+ .bar{padding-top:16px;gap:4px 20px}.bar p{width:100%;max-width:none}
+ .lead{right:auto;left:var(--pad);bottom:20px;max-width:17ch;font-size:1rem}
+ .look,.look.flip{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .look .big,.look.flip .big{grid-column:1/-1;grid-row:auto}
+ .look .txt,.look.flip .txt{grid-column:1/-1;grid-row:auto;padding:20px 0 28px}
+ .look .small{grid-column:3/-1;grid-row:auto}.look.flip .small{grid-column:1/5}
+ .make{grid-template-columns:minmax(0,1fr)}
+ .say{gap:24px;padding-top:28px;flex-direction:column}
+ .say h2{display:none}
+ .make .mob{display:block!important;padding:44px var(--pad) 24px}
+ .dir header,.end .who{grid-template-columns:minmax(0,1fr)}
+ .pairs li{grid-template-columns:5fr 3fr;gap:12px 0}
+ .pairs h3{grid-column:1/-1;margin-bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+ <picture><source media="(max-width:820px)" srcset="hero-m.webp"><img class="layer" src="hero.webp" width="2000" height="1125" alt="" fetchpriority="high"></picture>
+ <h1 aria-label="Ilse Varrow"><span aria-hidden="true">Ilse</span><span aria-hidden="true">Varrow</span></h1>
+ <picture><source media="(max-width:820px)" srcset="dress-m.webp"><img class="layer" src="dress.webp" width="2000" height="1125" alt="Carmine red dress with a boned bodice and a floor-length gathered skirt on a tailor's form" fetchpriority="high"></picture>
+ <nav class="bar" aria-label="Main"><p>Concept by Maksym D. The designer is invented, the garments are 3D.</p><a href="#work">Work</a><a href="#process">Process</a><a href="#direction">Direction</a><a href="#contact">Contact</a></nav>
+ <p class="lead">Draped womenswear and creative direction.</p>
+</header>
+
+<main>
+<div id="work">
+<section class="look" aria-labelledby="l1">
+ <img class="big" src="red-close.webp" width="1000" height="1250" loading="lazy" alt="Close view of the carmine bodice, waistband and gathers">
+ <div class="txt"><h2 id="l1">Carmine</h2><p>Silk crepe, 2026. A full circle of cloth gathered into a waist two hands wide. The bodice stands on its own, so the skirt can move.</p></div>
+ <img class="small" src="red.webp" width="1000" height="1250" loading="lazy" alt="The carmine dress, full length">
+</section>
+<section class="look flip" aria-labelledby="l2">
+ <img class="big" src="cape.webp" width="1000" height="1250" loading="lazy" alt="Moss green wool cape on a tailor's form in front of pink paper">
+ <div class="txt"><h2 id="l2">Moss</h2><p>Boiled wool, 2026. One piece of cloth, one cut down the front, no side seams. The weight of the hem does the shaping.</p></div>
+ <img class="small" src="cape-back.webp" width="1000" height="1250" loading="lazy" alt="Close view of the gathers at the back of the cape's neck">
+</section>
+<section class="look" aria-labelledby="l3">
+ <img class="big" src="blue.webp" width="1000" height="1250" loading="lazy" alt="Ink blue draped dress on a tailor's form in front of orange paper">
+ <div class="txt"><h2 id="l3">Ink</h2><p>Crepe de chine, 2026. A straight tube of cloth held by two brass clasps and a gathered waist. Everything in between falls the way it wants.</p></div>
+ <img class="small" src="blue-close.webp" width="1000" height="1250" loading="lazy" alt="Close view of the brass shoulder clasps and the folds between the shoulder and the waist">
+</section>
+</div>
+
+<section class="make" id="process" aria-labelledby="p">
+ <h2 class="mob" style="display:none" aria-hidden="true">From paper to dress</h2>
+ <div class="frame" id="frame" style="--a:0%;--b:0%;--c:0%;--o:0">
+  <svg viewBox="0 0 1000 1250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Flat paper pattern of the dress: skirt, front, side front, side back, back and waistband" fill="#141B4D"><rect width="1000" height="1250" fill="#99A6D8"/><path d="M96 456A716 716 0 0 1 812 1172L192 1172A96 96 0 0 0 96 1076Z" fill="#fff"/><path d="M96 456A716 716 0 0 1 812 1172L192 1172A96 96 0 0 0 96 1076Z" fill="none" stroke="#141B4D" stroke-width="2.6"/><path d="M110 474A702 702 0 0 1 794 1158L206 1158A110 110 0 0 0 110 1062Z" fill="none" stroke="#141B4D" stroke-width="1.5" stroke-dasharray="9 7"/><path d="M246 1012L526 732" stroke="#141B4D" stroke-width="1.6"/><path d="M526 732l-4.0 11.3M526 732l-11.3 4.0" stroke="#141B4D" stroke-width="1.6"/><path d="M246 1012l4.0 -11.3M246 1012l11.3 -4.0" stroke="#141B4D" stroke-width="1.6"/><path d="M96 752l18 0" stroke="#141B4D" stroke-width="4"/><path d="M516 1172l0 -18" stroke="#141B4D" stroke-width="4"/><text x="346" y="1022" font-size="34" font-weight="400" font-family="Big Shoulders Display">Skirt</text><text x="346" y="1049" font-size="19" font-family="Familjen Grotesk">Cut 4 in cloth</text><path d="M96 94Q191.0 79.0 286 84C302 211.2 264 306.6 260 402L118 402C114 306.6 96 211.2 96 94Z" fill="#fff"/><path d="M96 94Q191.0 79.0 286 84C302 211.2 264 306.6 260 402L118 402C114 306.6 96 211.2 96 94Z" fill="none" stroke="#141B4D" stroke-width="2.6"/><path d="M108 106Q191.0 91.0 274 96C290 211.2 252 306.6 248 390L130 390C126 306.6 108 211.2 108 106Z" fill="none" stroke="#141B4D" stroke-width="1.5" stroke-dasharray="9 7"/><path d="M191.0 287.52L191.0 379.74" stroke="#141B4D" stroke-width="1.6"/><path d="M191.0 379.74l-5.1 -10.8M191.0 379.74l5.1 -10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M191.0 287.52l5.1 10.8M191.0 287.52l-5.1 10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M273 274.79999999999995l-16 0" stroke="#141B4D" stroke-width="4"/><text x="137.8" y="192.12" font-size="34" font-weight="400" font-family="Big Shoulders Display">Front</text><text x="137.8" y="219.12" font-size="19" font-family="Familjen Grotesk">Cut 1 on fold</text><path d="M352 92Q427.0 91.0 502 110C516 215.2 480 307.6 476 400L374 400C370 307.6 334 215.2 352 92Z" fill="#fff"/><path d="M352 92Q427.0 91.0 502 110C516 215.2 480 307.6 476 400L374 400C370 307.6 334 215.2 352 92Z" fill="none" stroke="#141B4D" stroke-width="2.6"/><path d="M364 104Q427.0 103.0 490 122C504 215.2 468 307.6 464 388L386 388C382 307.6 346 215.2 364 104Z" fill="none" stroke="#141B4D" stroke-width="1.5" stroke-dasharray="9 7"/><path d="M427.0 289.12L427.0 378.44" stroke="#141B4D" stroke-width="1.6"/><path d="M427.0 378.44l-5.1 -10.8M427.0 378.44l5.1 -10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M427.0 289.12l5.1 10.8M427.0 289.12l-5.1 10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M489 276.79999999999995l-16 0" stroke="#141B4D" stroke-width="4"/><text x="385.0" y="196.72000000000003" font-size="34" font-weight="400" font-family="Big Shoulders Display">Side front</text><text x="385.0" y="223.72000000000003" font-size="19" font-family="Familjen Grotesk">Cut 2</text><path d="M574 118Q649.0 114.0 724 130C734 220.0 702 310.0 698 400L596 400C592 310.0 560 220.0 574 118Z" fill="#fff"/><path d="M574 118Q649.0 114.0 724 130C734 220.0 702 310.0 698 400L596 400C592 310.0 560 220.0 574 118Z" fill="none" stroke="#141B4D" stroke-width="2.6"/><path d="M586 130Q649.0 126.0 712 142C722 220.0 690 310.0 686 388L608 388C604 310.0 572 220.0 586 130Z" fill="none" stroke="#141B4D" stroke-width="1.5" stroke-dasharray="9 7"/><path d="M649.0 292.0L649.0 379.0" stroke="#141B4D" stroke-width="1.6"/><path d="M649.0 379.0l-5.1 -10.8M649.0 379.0l5.1 -10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M649.0 292.0l5.1 10.8M649.0 292.0l-5.1 10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M711 280.0l-16 0" stroke="#141B4D" stroke-width="4"/><text x="607.0" y="202.0" font-size="34" font-weight="400" font-family="Big Shoulders Display">Side back</text><text x="607.0" y="229.0" font-size="19" font-family="Familjen Grotesk">Cut 2</text><path d="M790 138Q855.0 124.0 920 130C920 226.0 898 313.0 894 400L812 400C808 313.0 778 226.0 790 138Z" fill="#fff"/><path d="M790 138Q855.0 124.0 920 130C920 226.0 898 313.0 894 400L812 400C808 313.0 778 226.0 790 138Z" fill="none" stroke="#141B4D" stroke-width="2.6"/><path d="M802 150Q855.0 136.0 908 142C908 226.0 886 313.0 882 388L824 388C820 313.0 790 226.0 802 150Z" fill="none" stroke="#141B4D" stroke-width="1.5" stroke-dasharray="9 7"/><path d="M855.0 295.6L855.0 379.7" stroke="#141B4D" stroke-width="1.6"/><path d="M855.0 379.7l-5.1 -10.8M855.0 379.7l5.1 -10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M855.0 295.6l5.1 10.8M855.0 295.6l-5.1 10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M907 284.0l-16 0" stroke="#141B4D" stroke-width="4"/><text x="818.6" y="208.60000000000002" font-size="34" font-weight="400" font-family="Big Shoulders Display">Back</text><text x="818.6" y="235.60000000000002" font-size="19" font-family="Familjen Grotesk">Cut 2</text><path d="M836 520H904V1172H836Z" fill="#fff"/><path d="M836 520H904V1172H836Z" fill="none" stroke="#141B4D" stroke-width="2.6"/><path d="M848 532H892V1160H848Z" fill="none" stroke="#141B4D" stroke-width="1.5" stroke-dasharray="9 7"/><path d="M870 980L870 1130" stroke="#141B4D" stroke-width="1.6"/><path d="M870 1130l-5.1 -10.8M870 1130l5.1 -10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M870 980l5.1 10.8M870 980l-5.1 10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M836 846l16 0" stroke="#141B4D" stroke-width="4"/><text x="0" y="0" font-size="34" font-weight="400" font-family="Big Shoulders Display"></text><text x="0" y="27" font-size="19" font-family="Familjen Grotesk"></text><text transform="translate(884 940) rotate(-90)" font-size="34" font-family="Big Shoulders Display">Waistband</text><text transform="translate(882 800) rotate(-90)" font-size="19" font-family="Familjen Grotesk">Cut 1</text></svg>
+  <img class="toile" src="toile.webp" width="1000" height="1250" loading="lazy" alt="The same dress sewn in plain calico">
+  <img class="dress" src="red.webp" width="1000" height="1250" loading="lazy" alt="The finished carmine dress">
+  <i></i>
+ </div>
+ <div class="say">
+  <h2 id="p">From paper to dress</h2>
+  <div>
+   <div class="now" id="now" aria-live="polite"><h3></h3><p></p></div>
+   <input type="range" id="r" min="0" max="200" value="0" aria-label="Move from pattern to toile to finished dress">
+   <div class="steps"><button type="button" data-v="0">Pattern</button><button type="button" data-v="100">Toile</button><button type="button" data-v="200">Dress</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="dir" id="direction">
+ <header><h2>Every look gets its own room</h2><p>The paper behind a garment is mixed after the cloth is chosen. Close enough to belong together, far enough apart to argue.</p></header>
+ <ul class="pairs">
+  <li><span style="background-image:url(red-close.webp)"></span><span style="background:var(--sky)"></span><h3>Carmine and periwinkle</h3></li>
+  <li><span style="background-image:url(cape-back.webp)"></span><span style="background:var(--pink)"></span><h3>Moss and powder pink</h3></li>
+  <li><span style="background-image:url(blue-close.webp)"></span><span style="background:var(--clay)"></span><h3>Ink and burnt orange</h3></li>
+ </ul>
+</section>
+</main>
+
+<section class="end" id="contact">
+ <div class="who"><a href="mailto:hello@example.com">Write to Ilse</a><p>Ilse trained as a pattern cutter before she drew a single dress, which is why every piece here starts on paper. She takes commissions, costume work and art direction.</p></div>
+ <footer><p>Ilse Varrow is an invented designer. All garments are 3D cloth simulations.</p><p>Design by <a href="https://r1seman.github.io">Maksym D.</a></p></footer>
+</section>
+
+<script>
+const T=[["Pattern","Six pieces. The skirt is a quarter circle cut four times, with the grain running down the middle of each panel."],["Toile","A first version in plain calico. This is where the waist moves up two centimetres and the hem gets its length."],["Dress","The same shape in silk crepe. The folds run deeper, because crepe is softer than calico."]];
+const r=document.getElementById("r"),f=document.getElementById("frame"),n=document.getElementById("now"),b=[...document.querySelectorAll(".steps button")];let cur=-1,an=0;
+function set(v){
+ r.value=v;const a=Math.min(100,v),d=Math.max(0,v-100),moving=(v>0&&v<100)||(v>100&&v<200);
+ f.style.setProperty("--a",a+"%");f.style.setProperty("--b",d+"%");f.style.setProperty("--c",(v<=100?a:d)+"%");f.style.setProperty("--o",moving?1:0);
+ const i=v<50?0:v<150?1:2;if(i!==cur){cur=i;n.children[0].textContent=T[i][0];n.children[1].textContent=T[i][1];b.forEach((x,j)=>x.setAttribute("aria-pressed",j===i))}
+}
+r.oninput=()=>{cancelAnimationFrame(an);set(+r.value)};
+b.forEach(x=>x.onclick=()=>{cancelAnimationFrame(an);const to=+x.dataset.v,from=+r.value,t0=performance.now(),D=matchMedia("(prefers-reduced-motion:reduce)").matches?1:Math.abs(to-from)*7;
+ const go=t=>{const q=Math.min(1,(t-t0)/D),e=q<.5?2*q*q:1-2*(1-q)*(1-q);set(from+(to-from)*e);if(q<1)an=requestAnimationFrame(go)};an=requestAnimationFrame(go)});
+let drag=null;f.onpointerdown=e=>{drag=e.clientX;f.setPointerCapture(e.pointerId);cancelAnimationFrame(an)};f.onpointermove=e=>{if(drag!=null){set(Math.max(0,Math.min(200,+r.value+(drag-e.clientX)/f.clientWidth*200)));drag=e.clientX}};f.onpointerup=f.onpointercancel=()=>drag=null;
+set(0);
+</script>
+</body>
+</html>
