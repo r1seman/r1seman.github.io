@@ -48,11 +48,15 @@ a:hover{color:var(--carmine)}
 .look.flip .small{grid-column:1/5}
 
 .make{margin-top:clamp(88px,13vw,208px);background:var(--sky);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);align-items:stretch}
-.frame{position:relative;aspect-ratio:4/5;overflow:hidden;touch-action:pan-y;width:100%}
-.frame>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame{position:relative;aspect-ratio:4/5;overflow:hidden;touch-action:pan-y;width:100%;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.frame.on{cursor:grabbing}
+.frame>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .frame .toile{clip-path:inset(0 0 0 calc(100% - var(--a)))}
 .frame .dress{clip-path:inset(0 0 0 calc(100% - var(--b)))}
-.frame i{width:2px;background:#fff;left:calc(100% - var(--c));right:auto;opacity:var(--o)}
+.frame.rev .toile{clip-path:inset(0 calc(100% - var(--a)) 0 0)}
+.frame i{width:2px;background:#fff;left:var(--x);right:auto;opacity:var(--o)}
+.frame b{width:60px;height:60px;top:calc(50% - 30px);bottom:auto;right:auto;left:clamp(28px,calc(var(--x) - 30px),calc(100% - 88px));border-radius:50%;background:#fff;display:grid;place-items:center}
+.frame b svg{width:30px;height:16px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .say{padding:clamp(40px,6vw,96px) var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:48px}
 .say .now{min-height:9.5em}
 .say .now h3{margin-bottom:12px}
@@ -131,17 +135,17 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bac
 
 <section class="make" id="process" aria-labelledby="p">
  <h2 class="mob" style="display:none" aria-hidden="true">From paper to dress</h2>
- <div class="frame" id="frame" style="--a:0%;--b:0%;--c:0%;--o:0">
+ <div class="frame" id="frame" style="--a:0%;--b:0%;--x:100%;--o:0">
   <svg viewBox="0 0 1000 1250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Flat paper pattern of the dress: skirt, front, side front, side back, back and waistband" fill="#141B4D"><rect width="1000" height="1250" fill="#99A6D8"/><path d="M96 456A716 716 0 0 1 812 1172L192 1172A96 96 0 0 0 96 1076Z" fill="#fff"/><path d="M96 456A716 716 0 0 1 812 1172L192 1172A96 96 0 0 0 96 1076Z" fill="none" stroke="#141B4D" stroke-width="2.6"/><path d="M110 474A702 702 0 0 1 794 1158L206 1158A110 110 0 0 0 110 1062Z" fill="none" stroke="#141B4D" stroke-width="1.5" stroke-dasharray="9 7"/><path d="M246 1012L526 732" stroke="#141B4D" stroke-width="1.6"/><path d="M526 732l-4.0 11.3M526 732l-11.3 4.0" stroke="#141B4D" stroke-width="1.6"/><path d="M246 1012l4.0 -11.3M246 1012l11.3 -4.0" stroke="#141B4D" stroke-width="1.6"/><path d="M96 752l18 0" stroke="#141B4D" stroke-width="4"/><path d="M516 1172l0 -18" stroke="#141B4D" stroke-width="4"/><text x="346" y="1022" font-size="34" font-weight="400" font-family="Big Shoulders Display">Skirt</text><text x="346" y="1049" font-size="19" font-family="Familjen Grotesk">Cut 4 in cloth</text><path d="M96 94Q191.0 79.0 286 84C302 211.2 264 306.6 260 402L118 402C114 306.6 96 211.2 96 94Z" fill="#fff"/><path d="M96 94Q191.0 79.0 286 84C302 211.2 264 306.6 260 402L118 402C114 306.6 96 211.2 96 94Z" fill="none" stroke="#141B4D" stroke-width="2.6"/><path d="M108 106Q191.0 91.0 274 96C290 211.2 252 306.6 248 390L130 390C126 306.6 108 211.2 108 106Z" fill="none" stroke="#141B4D" stroke-width="1.5" stroke-dasharray="9 7"/><path d="M191.0 287.52L191.0 379.74" stroke="#141B4D" stroke-width="1.6"/><path d="M191.0 379.74l-5.1 -10.8M191.0 379.74l5.1 -10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M191.0 287.52l5.1 10.8M191.0 287.52l-5.1 10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M273 274.79999999999995l-16 0" stroke="#141B4D" stroke-width="4"/><text x="137.8" y="192.12" font-size="34" font-weight="400" font-family="Big Shoulders Display">Front</text><text x="137.8" y="219.12" font-size="19" font-family="Familjen Grotesk">Cut 1 on fold</text><path d="M352 92Q427.0 91.0 502 110C516 215.2 480 307.6 476 400L374 400C370 307.6 334 215.2 352 92Z" fill="#fff"/><path d="M352 92Q427.0 91.0 502 110C516 215.2 480 307.6 476 400L374 400C370 307.6 334 215.2 352 92Z" fill="none" stroke="#141B4D" stroke-width="2.6"/><path d="M364 104Q427.0 103.0 490 122C504 215.2 468 307.6 464 388L386 388C382 307.6 346 215.2 364 104Z" fill="none" stroke="#141B4D" stroke-width="1.5" stroke-dasharray="9 7"/><path d="M427.0 289.12L427.0 378.44" stroke="#141B4D" stroke-width="1.6"/><path d="M427.0 378.44l-5.1 -10.8M427.0 378.44l5.1 -10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M427.0 289.12l5.1 10.8M427.0 289.12l-5.1 10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M489 276.79999999999995l-16 0" stroke="#141B4D" stroke-width="4"/><text x="385.0" y="196.72000000000003" font-size="34" font-weight="400" font-family="Big Shoulders Display">Side front</text><text x="385.0" y="223.72000000000003" font-size="19" font-family="Familjen Grotesk">Cut 2</text><path d="M574 118Q649.0 114.0 724 130C734 220.0 702 310.0 698 400L596 400C592 310.0 560 220.0 574 118Z" fill="#fff"/><path d="M574 118Q649.0 114.0 724 130C734 220.0 702 310.0 698 400L596 400C592 310.0 560 220.0 574 118Z" fill="none" stroke="#141B4D" stroke-width="2.6"/><path d="M586 130Q649.0 126.0 712 142C722 220.0 690 310.0 686 388L608 388C604 310.0 572 220.0 586 130Z" fill="none" stroke="#141B4D" stroke-width="1.5" stroke-dasharray="9 7"/><path d="M649.0 292.0L649.0 379.0" stroke="#141B4D" stroke-width="1.6"/><path d="M649.0 379.0l-5.1 -10.8M649.0 379.0l5.1 -10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M649.0 292.0l5.1 10.8M649.0 292.0l-5.1 10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M711 280.0l-16 0" stroke="#141B4D" stroke-width="4"/><text x="607.0" y="202.0" font-size="34" font-weight="400" font-family="Big Shoulders Display">Side back</text><text x="607.0" y="229.0" font-size="19" font-family="Familjen Grotesk">Cut 2</text><path d="M790 138Q855.0 124.0 920 130C920 226.0 898 313.0 894 400L812 400C808 313.0 778 226.0 790 138Z" fill="#fff"/><path d="M790 138Q855.0 124.0 920 130C920 226.0 898 313.0 894 400L812 400C808 313.0 778 226.0 790 138Z" fill="none" stroke="#141B4D" stroke-width="2.6"/><path d="M802 150Q855.0 136.0 908 142C908 226.0 886 313.0 882 388L824 388C820 313.0 790 226.0 802 150Z" fill="none" stroke="#141B4D" stroke-width="1.5" stroke-dasharray="9 7"/><path d="M855.0 295.6L855.0 379.7" stroke="#141B4D" stroke-width="1.6"/><path d="M855.0 379.7l-5.1 -10.8M855.0 379.7l5.1 -10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M855.0 295.6l5.1 10.8M855.0 295.6l-5.1 10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M907 284.0l-16 0" stroke="#141B4D" stroke-width="4"/><text x="818.6" y="208.60000000000002" font-size="34" font-weight="400" font-family="Big Shoulders Display">Back</text><text x="818.6" y="235.60000000000002" font-size="19" font-family="Familjen Grotesk">Cut 2</text><path d="M836 520H904V1172H836Z" fill="#fff"/><path d="M836 520H904V1172H836Z" fill="none" stroke="#141B4D" stroke-width="2.6"/><path d="M848 532H892V1160H848Z" fill="none" stroke="#141B4D" stroke-width="1.5" stroke-dasharray="9 7"/><path d="M870 980L870 1130" stroke="#141B4D" stroke-width="1.6"/><path d="M870 1130l-5.1 -10.8M870 1130l5.1 -10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M870 980l5.1 10.8M870 980l-5.1 10.8" stroke="#141B4D" stroke-width="1.6"/><path d="M836 846l16 0" stroke="#141B4D" stroke-width="4"/><text x="0" y="0" font-size="34" font-weight="400" font-family="Big Shoulders Display"></text><text x="0" y="27" font-size="19" font-family="Familjen Grotesk"></text><text transform="translate(884 940) rotate(-90)" font-size="34" font-family="Big Shoulders Display">Waistband</text><text transform="translate(882 800) rotate(-90)" font-size="19" font-family="Familjen Grotesk">Cut 1</text></svg>
   <img class="toile" src="toile.webp" width="1000" height="1250" loading="lazy" alt="The same dress sewn in plain calico">
   <img class="dress" src="red.webp" width="1000" height="1250" loading="lazy" alt="The finished carmine dress">
-  <i></i>
+  <i></i><b aria-hidden="true"><svg viewBox="0 0 30 16"><path d="M8 1 1 8l7 7M22 1l7 7-7 7"/></svg></b>
  </div>
  <div class="say">
   <h2 id="p">From paper to dress</h2>
   <div>
    <div class="now" id="now" aria-live="polite"><h3></h3><p></p></div>
-   <input type="range" id="r" min="0" max="200" value="0" aria-label="Move from pattern to toile to finished dress">
+   <input type="range" id="r" min="0" max="200" step="any" value="0" aria-label="Move from pattern to toile to finished dress">
    <div class="steps"><button type="button" data-v="0">Pattern</button><button type="button" data-v="100">Toile</button><button type="button" data-v="200">Dress</button></div>
   </div>
  </div>
@@ -164,16 +168,28 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bac
 
 <script>
 const T=[["Pattern","Six pieces. The skirt is a quarter circle cut four times, with the grain running down the middle of each panel."],["Toile","A first version in plain calico. This is where the waist moves up two centimetres and the hem gets its length."],["Dress","The same shape in silk crepe. The folds run deeper, because crepe is softer than calico."]];
-const r=document.getElementById("r"),f=document.getElementById("frame"),n=document.getElementById("now"),b=[...document.querySelectorAll(".steps button")];let cur=-1,an=0;
+const r=document.getElementById("r"),f=document.getElementById("frame"),n=document.getElementById("now"),b=[...document.querySelectorAll(".steps button")];let cur=-1,an=0,V=0;
 function set(v){
- r.value=v;const a=Math.min(100,v),d=Math.max(0,v-100),moving=(v>0&&v<100)||(v>100&&v<200);
- f.style.setProperty("--a",a+"%");f.style.setProperty("--b",d+"%");f.style.setProperty("--c",(v<=100?a:d)+"%");f.style.setProperty("--o",moving?1:0);
+ V=v=Math.max(0,Math.min(200,v));r.value=v;if(v<=0||v>=100)f.classList.remove("rev");
+ const a=Math.min(100,v),d=Math.max(0,v-100),c=v<100?a:d,moving=(v>0&&v<100)||(v>100&&v<200);
+ f.style.setProperty("--a",a+"%");f.style.setProperty("--b",d+"%");f.style.setProperty("--x",(f.classList.contains("rev")?c:100-c)+"%");f.style.setProperty("--o",moving?1:0);
+ r.setAttribute("aria-valuetext",T[v<50?0:v<150?1:2][0]);
  const i=v<50?0:v<150?1:2;if(i!==cur){cur=i;n.children[0].textContent=T[i][0];n.children[1].textContent=T[i][1];b.forEach((x,j)=>x.setAttribute("aria-pressed",j===i))}
 }
+function run(to,ms){cancelAnimationFrame(an);const from=V,t0=performance.now(),D=matchMedia("(prefers-reduced-motion:reduce)").matches?1:Math.max(120,Math.abs(to-from)*ms);
+ const go=t=>{const q=Math.max(0,Math.min(1,(t-t0)/D)),e=1-(1-q)*(1-q);set(from+(to-from)*e);if(q<1)an=requestAnimationFrame(go)};an=requestAnimationFrame(go)}
 r.oninput=()=>{cancelAnimationFrame(an);set(+r.value)};
-b.forEach(x=>x.onclick=()=>{cancelAnimationFrame(an);const to=+x.dataset.v,from=+r.value,t0=performance.now(),D=matchMedia("(prefers-reduced-motion:reduce)").matches?1:Math.abs(to-from)*7;
- const go=t=>{const q=Math.min(1,(t-t0)/D),e=q<.5?2*q*q:1-2*(1-q)*(1-q);set(from+(to-from)*e);if(q<1)an=requestAnimationFrame(go)};an=requestAnimationFrame(go)});
-let drag=null;f.onpointerdown=e=>{drag=e.clientX;f.setPointerCapture(e.pointerId);cancelAnimationFrame(an)};f.onpointermove=e=>{if(drag!=null){set(Math.max(0,Math.min(200,+r.value+(drag-e.clientX)/f.clientWidth*200)));drag=e.clientX}};f.onpointerup=f.onpointercancel=()=>drag=null;
+b.forEach(x=>x.onclick=()=>run(+x.dataset.v,7));
+// Drag on the picture: the seam stays under the finger, a quick flick goes on to the next stage.
+let g=null;
+f.onpointerdown=e=>{if(e.button||g)return;cancelAnimationFrame(an);g={id:e.pointerId,x0:e.clientX,x:e.clientX,v:V,dir:0,s:[[e.timeStamp,e.clientX]]};try{f.setPointerCapture(e.pointerId)}catch(_){}f.classList.add("on")};
+f.onpointermove=e=>{if(!g||e.pointerId!==g.id)return;g.x=e.clientX;const dx=g.x-g.x0;g.s.push([e.timeStamp,g.x]);while(g.s.length>2&&e.timeStamp-g.s[0][0]>120)g.s.shift();
+ if(!g.dir){if(Math.abs(dx)<4)return;g.dir=(g.v<=0&&dx>0)||f.classList.contains("rev")?1:-1}
+ const v=g.v+g.dir*dx/f.clientWidth*100;f.classList.toggle("rev",g.dir>0&&v>0&&v<100);set(g.dir>0?Math.min(100,v):v)};
+const end=e=>{if(!g||e.pointerId!==g.id)return;const q=g;g=null;f.classList.remove("on");if(!q.dir)return;
+ const a=q.s[0],z=q.s[q.s.length-1],sp=q.dir*(z[1]-a[1])/Math.max(1,z[0]-a[0]);
+ if(Math.abs(sp)>.25&&V%100)run(sp>0?Math.ceil(V/100)*100:Math.floor(V/100)*100,3)};
+f.onpointerup=f.onpointercancel=end;
 set(0);
 </script>
 </body>
